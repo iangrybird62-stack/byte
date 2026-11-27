@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050816">
+    <title>ORBIT | Explore The Universe</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Background -->
+    <div class="stars"></div>
+    <div class="stars stars-two"></div>
+    <div class="nebula"></div>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <a href="#" class="logo">
+            <span class="logo-icon">✦</span>
+            ORBIT<span class="logo-dot">.</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#home" class="active">Home</a>
+            <a href="#explore">Explore</a>
+            <a href="#planets">Planets</a>
+            <a href="#missions">Missions</a>
+            <a href="#nasa">NASA Today</a>
+        </nav>
+        
+
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">
+            ☰
+        </button>
+
+        <a href="#explore" class="nav-button">Start Exploring ↗</a>
+    </header>
+
+    <!-- Hero Section -->
+    <main>
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+                <div class="tag">
+                    <span class="live-dot"></span>
+                    DISCOVER THE UNKNOWN
+                </div>
+
+                <h1>
+                    EXPLORE THE
+                    <span>UNIVERSE</span>
+                </h1>
+
+                <p>
+                    Beyond the stars, beyond imagination.
+                    Discover planets, galaxies and the mysteries
+                    of our infinite universe.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#explore" class="primary-btn">
+                        Explore Space <span>↗</span>
+                    </a>
+
+                    <a href="#planets" class="secondary-btn">
+                        Discover Planets
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+                    <div>
+                        <h3>8</h3>
+                        <p>PLANETS</p>
+                    </div>
+
+                    <div>
+                        <h3>200B+</h3>
+                        <p>GALAXIES</p>
+                    </div>
+
+                    <div>
+                        <h3>∞</h3>
+                        <p>POSSIBILITIES</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="orbit orbit-one">
+                    <div class="orbit-planet"></div>
+                </div>
+
+                <div class="orbit orbit-two"></div>
+
+                <div class="sun">
+                    <div class="sun-glow"></div>
+                </div>
+
+                <div class="floating-label label-one">
+                    <span>01</span> SOLAR SYSTEM
+                </div>
+
+                <div class="floating-label label-two">
+                    149.6M KM FROM SUN
+                </div>
+            </div>
+
+            <div class="scroll-indicator">
+                SCROLL TO DISCOVER <span>↓</span>
+            </div>
+
+        </section>
+
+        <!-- Explore Section -->
+        <section class="section explore-section" id="explore">
+
+            <div class="section-heading">
+                <span class="eyebrow">THE COSMOS AWAITS</span>
+                <h2>ENTER THE <span>UNKNOWN</span></h2>
+                <p>Travel through our solar system and discover its wonders.</p>
+            </div>
+
+            <div class="solar-container">
+
+                <div class="solar-system" id="solarSystem">
+
+                    <div class="solar-sun"></div>
+
+                    <div class="planet-orbit mercury-orbit">
+                        <div class="planet mercury" data-planet="Mercury"></div>
+                    </div>
+
+                    <div class="planet-orbit venus-orbit">
+                        <div class="planet venus" data-planet="Venus"></div>
+                    </div>
+
+                    <div class="planet-orbit earth-orbit">
+                        <div class="planet earth" data-planet="Earth"></div>
+                    </div>
+
+                    <div class="planet-orbit mars-orbit">
+                        <div class="planet mars" data-planet="Mars"></div>
+                    </div>
+
+                    <div class="planet-orbit jupiter-orbit">
+                        <div class="planet jupiter" data-planet="Jupiter"></div>
+                    </div>
+
+                    <div class="planet-orbit saturn-orbit">
+                        <div class="planet saturn" data-planet="Saturn"></div>
+                    </div>
+
+                    <div class="planet-orbit uranus-orbit">
+                        <div class="planet uranus" data-planet="Uranus"></div>
+                    </div>
+
+                    <div class="planet-orbit neptune-orbit">
+                        <div class="planet neptune" data-planet="Neptune"></div>
+                    </div>
+
+                </div>
+
+                <div class="solar-info">
+                    <span class="eyebrow">SOLAR SYSTEM</span>
+                    <h3>Our Cosmic Neighbourhood</h3>
+                    <p>
+                        Eight planets orbit our Sun, each with
+                        its own unique characteristics and mysteries.
+                    </p>
+                    <p class="hint">Select a planet below to explore it.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Planets Section -->
+        <section class="section planets-section" id="planets">
+
+            <div class="section-heading">
+                <span class="eyebrow">MEET OUR NEIGHBOURS</span>
+                <h2>THE <span>PLANETS</span></h2>
+                <p>Eight worlds. Eight extraordinary stories.</p>
+            </div>
+
+            <div class="planet-grid" id="planetGrid">
+
+                <article class="planet-card" data-name="Mercury">
+                    <div class="planet-image mercury-image"></div>
+                    <span class="planet-number">01 / TERRESTRIAL</span>
+                    <h3>Mercury</h3>
+                    <p>The smallest planet and closest to the Sun.</p>
+                    <button class="explore-planet" data-planet="Mercury">
+                        Explore Planet ↗
+                    </button>
+                </article>
+
+                <article class="planet-card" data-name="Venus">
+                    <div class="planet-image venus-image"></div>
+                    <span class="planet-number">02 / TERRESTRIAL</span>
+                    <h3>Venus</h3>
+                    <p>A scorching world with a thick atmosphere.</p>
+                    <button class="explore-planet" data-planet="Venus">
+                        Explore Planet ↗
+                    </button>
+                </article>
+
+                <article class="planet-card" data-name="Earth">
+                    <div class="planet-image earth-image"></div>
+                    <span class="planet-number">03 / TERRESTRIAL</span>
+                    <h3>Earth</h3>
+                    <p>Our home, the only known world with life.</p>
+                    <button class="explore-planet" data-planet="Earth">
+                        Explore Planet ↗
+                    </button>
+                </article>
+
+                <article class="planet-card" data-name="Mars">
+                    <div class="planet-image mars-image"></div>
+                    <span class="planet-number">04 / TERRESTRIAL</span>
+                    <h3>Mars</h3>
+                    <p>The red planet, a world of ancient mysteries.</p>
+                    <button class="explore-planet" data-planet="Mars">
+                        Explore Planet ↗
+                    </button>
+                </article>
+
+                <article class="planet-card" data-name="Jupiter">
+                    <div class="planet-image jupiter-image"></div>
+                    <span class="planet-number">05 / GAS GIANT</span>
+                    <h3>Jupiter</h3>
+                    <p>The largest planet in our solar system.</p>
+                    <button class="explore-planet" data-planet="Jupiter">
+                        Explore Planet ↗
+                    </button>
+                </article>
+
+                <article class="planet-card" data-name="Saturn">
+                    <div class="planet-image saturn-image"></div>
+                    <span class="planet-number">06 / GAS GIANT</span>
+                    <h3>Saturn</h3>
+                    <p>Famous for its spectacular ring system.</p>
+                    <button class="explore-planet" data-planet="Saturn">
+                        Explore Planet ↗
+                    </button>
+                </article>
+
+                <article class="planet-card" data-name="Uranus">
+                    <div class="planet-image uranus-image"></div>
+                    <span class="planet-number">07 / ICE GIANT</span>
+                    <h3>Uranus</h3>
+                    <p>An icy giant that rotates on its side.</p>
+                    <button class="explore-planet" data-planet="Uranus">
+                        Explore Planet ↗
+                    </button>
+                </article>
+
+                <article class="planet-card" data-name="Neptune">
+                    <div class="planet-image neptune-image"></div>
+                    <span class="planet-number">08 / ICE GIANT</span>
+                    <h3>Neptune</h3>
+                    <p>A distant world with incredibly strong winds.</p>
+                    <button class="explore-planet" data-planet="Neptune">
+                        Explore Planet ↗
+                    </button>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Planet Details Modal -->
+        <div class="modal" id="planetModal">
+            <div class="modal-content">
+                <button class="close-modal" id="closeModal" aria-label="Close">✕</button>
+                <div class="modal-planet" id="modalPlanet"></div>
+                <span class="eyebrow">PLANET EXPLORER</span>
+                <h2 id="modalName">Earth</h2>
+                <p id="modalDescription"></p>
+
+                <div class="planet-details">
+                    <div>
+                        <span>DIAMETER</span>
+                        <h4 id="modalDiameter"></h4>
+                    </div>
+                    <div>
+                        <span>DAY LENGTH</span>
+                        <h4 id="modalDay"></h4>
+                    </div>
+                    <div>
+                        <span>MOONS</span>
+                        <h4 id="modalMoons"></h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Missions Section -->
+        <section class="section missions-section" id="missions">
+
+            <div class="section-heading">
+                <span class="eyebrow">HUMANITY BEYOND EARTH</span>
+                <h2>SPACE <span>MISSIONS</span></h2>
+                <p>Discover the missions that changed our understanding of space.</p>
+            </div>
+
+            <div class="mission-grid">
+
+                <article class="mission-card">
+                    <span class="mission-tag">NASA</span>
+                    <h3>Voyager 1</h3>
+                    <p>
+                        Exploring interstellar space and sending
+                        discoveries from beyond our solar system.
+                    </p>
+                    <span class="mission-year">LAUNCHED 1977</span>
+                </article>
+
+                <article class="mission-card">
+                    <span class="mission-tag">NASA</span>
+                    <h3>James Webb</h3>
+                    <p>
+                        Observing distant galaxies and studying
+                        the early universe.
+                    </p>
+                    <span class="mission-year">LAUNCHED 2021</span>
+                </article>
+
+                <article class="mission-card">
+                    <span class="mission-tag">ISRO</span>
+                    <h3>Chandrayaan-3</h3>
+                    <p>
+                        India's successful lunar landing mission
+                        exploring the Moon's south polar region.
+                    </p>
+                    <span class="mission-year">LANDED 2023</span>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <a href="#" class="logo">✦ ORBIT<span class="logo-dot">.</span></a>
+
+            <p>Exploring the universe, one discovery at a time.</p>
+
+            <div class="footer-bottom">
+                <span>© 2026 ORBIT. All rights reserved.</span>
+                <span>MADE FOR SPACE ENTHUSIASTS ✦</span>
+            </div>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
