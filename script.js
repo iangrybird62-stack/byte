@@ -1,0 +1,368 @@
+// ==========================================
+// ORBIT - EXPLORE THE UNIVERSE
+// JAVASCRIPT
+// ==========================================
+
+
+// 1. MOBILE NAVIGATION
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("show");
+
+    menuBtn.textContent = navLinks.classList.contains("show")
+        ? "✕"
+        : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("show");
+        menuBtn.textContent = "☰";
+    });
+});
+
+
+// 2. PLANET INFORMATION DATABASE
+
+const planets = {
+
+    Mercury: {
+        diameter: "4,879 km",
+        day: "58.6 Earth days",
+        moons: "0",
+        description:
+            "Mercury is the smallest planet in our solar system and the closest to the Sun. Its surface is covered with craters, similar to our Moon."
+    },
+
+    Venus: {
+        diameter: "12,104 km",
+        day: "243 Earth days",
+        moons: "0",
+        description:
+            "Venus is the hottest planet in our solar system. Its thick atmosphere traps heat, creating extreme surface temperatures."
+    },
+
+    Earth: {
+        diameter: "12,742 km",
+        day: "24 hours",
+        moons: "1",
+        description:
+            "Earth is our home planet. It is the only known world to support life and has liquid water on its surface."
+    },
+
+    Mars: {
+        diameter: "6,779 km",
+        day: "24.6 hours",
+        moons: "2",
+        description:
+            "Mars is known as the Red Planet because of iron-rich dust on its surface. Scientists study it as a possible destination for future human exploration."
+    },
+
+    Jupiter: {
+        diameter: "139,820 km",
+        day: "9.9 hours",
+        moons: "95",
+        description:
+            "Jupiter is the largest planet in our solar system. It is famous for its Great Red Spot, a giant storm that has lasted for centuries."
+    },
+
+    Saturn: {
+        diameter: "116,460 km",
+        day: "10.7 hours",
+        moons: "274",
+        description:
+            "Saturn is a gas giant famous for its spectacular rings made mainly of ice and rocky particles."
+    },
+
+    Uranus: {
+        diameter: "50,724 km",
+        day: "17.2 hours",
+        moons: "28",
+        description:
+            "Uranus is an ice giant that rotates on its side. Its atmosphere contains methane, giving it a beautiful blue-green appearance."
+    },
+
+    Neptune: {
+        diameter: "49,244 km",
+        day: "16.1 hours",
+        moons: "16",
+        description:
+            "Neptune is the most distant planet from the Sun. It is an extremely cold world with some of the fastest winds in the solar system."
+    }
+
+};
+
+
+// 3. PLANET MODAL ELEMENTS
+
+const modal = document.getElementById("planetModal");
+const closeModal = document.getElementById("closeModal");
+
+const modalName = document.getElementById("modalName");
+const modalDescription = document.getElementById("modalDescription");
+
+const modalDiameter = document.getElementById("modalDiameter");
+const modalDay = document.getElementById("modalDay");
+const modalMoons = document.getElementById("modalMoons");
+
+const modalPlanet = document.getElementById("modalPlanet");
+
+
+// Planet color themes
+
+const planetColors = {
+    Mercury: "radial-gradient(circle at 30% 30%, #c8bcb2, #77706a)",
+    Venus: "radial-gradient(circle at 30% 30%, #f7d39a, #a56d3e)",
+    Earth: "radial-gradient(circle at 30% 30%, #8ce8ff, #1767d1)",
+    Mars: "radial-gradient(circle at 30% 30%, #ffae73, #a63e27)",
+    Jupiter: "radial-gradient(circle at 30% 30%, #f3c89c, #a65e3c)",
+    Saturn: "radial-gradient(circle at 30% 30%, #e3c795, #9c805c)",
+    Uranus: "radial-gradient(circle at 30% 30%, #d1ffff, #69c5d0)",
+    Neptune: "radial-gradient(circle at 30% 30%, #7eabff, #2546b6)"
+};
+
+
+// 4. OPEN PLANET DETAILS
+
+function openPlanet(planetName) {
+
+    const planet = planets[planetName];
+
+    if (!planet) return;
+
+    modalName.textContent = planetName;
+
+    modalDescription.textContent = planet.description;
+
+    modalDiameter.textContent = planet.diameter;
+
+    modalDay.textContent = planet.day;
+
+    modalMoons.textContent = planet.moons;
+
+    modalPlanet.style.background = planetColors[planetName];
+
+    modal.classList.add("show");
+
+    document.body.style.overflow = "hidden";
+}
+
+
+// 5. CLOSE PLANET DETAILS
+
+function hideModal() {
+
+    modal.classList.remove("show");
+
+    document.body.style.overflow = "";
+
+}
+
+closeModal.addEventListener("click", hideModal);
+
+
+// Close modal by clicking outside
+
+modal.addEventListener("click", (event) => {
+
+    if (event.target === modal) {
+        hideModal();
+    }
+
+});
+
+
+// Close modal with Escape key
+
+document.addEventListener("keydown", (event) => {
+
+    if (event.key === "Escape") {
+        hideModal();
+    }
+
+});
+
+
+// 6. PLANET CARD BUTTONS
+
+document.querySelectorAll(".explore-planet").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const planetName = button.dataset.planet;
+
+        openPlanet(planetName);
+
+    });
+
+});
+
+
+// 7. INTERACTIVE SOLAR SYSTEM PLANETS
+
+document.querySelectorAll(".planet").forEach(planet => {
+
+    planet.addEventListener("click", () => {
+
+        const planetName = planet.dataset.planet;
+
+        openPlanet(planetName);
+
+    });
+
+});
+
+
+// 8. PLANET CARD CLICK EFFECT
+
+document.querySelectorAll(".planet-card").forEach(card => {
+
+    card.addEventListener("mouseenter", () => {
+
+        card.style.transition = "all 0.3s ease";
+
+    });
+
+});
+
+
+// 9. NAVBAR SCROLL EFFECT
+
+const navbar = document.querySelector(".navbar");
+
+window.addEventListener("scroll", () => {
+
+    if (window.scrollY > 50) {
+
+        navbar.style.background = "rgba(5, 8, 22, 0.95)";
+
+    } else {
+
+        navbar.style.background = "rgba(5, 8, 22, 0.78)";
+
+    }
+
+});
+
+
+// 10. ACTIVE NAVIGATION LINK
+
+const sections = document.querySelectorAll("main section[id]");
+
+const navItems = document.querySelectorAll(".nav-links a");
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            navItems.forEach(link => {
+
+                link.classList.remove("active");
+
+                if (link.getAttribute("href") === "#" + entry.target.id) {
+
+                    link.classList.add("active");
+
+                }
+
+            });
+
+        }
+
+    });
+
+}, {
+    threshold: 0.35
+});
+
+sections.forEach(section => {
+
+    observer.observe(section);
+
+});
+
+
+// 11. REVEAL ANIMATIONS ON SCROLL
+
+const revealElements = document.querySelectorAll(
+    ".section-heading, .planet-card, .mission-card, .solar-info"
+);
+
+revealElements.forEach(element => {
+
+    element.style.opacity = "0";
+
+    element.style.transform = "translateY(30px)";
+
+    element.style.transition = "opacity 0.8s ease, transform 0.8s ease";
+
+});
+
+const revealObserver = new IntersectionObserver((entries, observer) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.style.opacity = "1";
+
+            entry.target.style.transform = "translateY(0)";
+
+            observer.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {
+    threshold: 0.15
+});
+
+revealElements.forEach(element => {
+
+    revealObserver.observe(element);
+
+});
+
+
+// 12. SOLAR SYSTEM PAUSE ON HOVER
+
+const solarSystem = document.getElementById("solarSystem");
+
+solarSystem.addEventListener("mouseenter", () => {
+
+    solarSystem.querySelectorAll(".planet-orbit").forEach(orbit => {
+
+        orbit.style.animationPlayState = "paused";
+
+    });
+
+});
+
+solarSystem.addEventListener("mouseleave", () => {
+
+    solarSystem.querySelectorAll(".planet-orbit").forEach(orbit => {
+
+        orbit.style.animationPlayState = "running";
+
+    });
+
+});
+
+
+// 13. WELCOME MESSAGE
+
+console.log(
+    "%c ✦ WELCOME TO ORBIT ✦ ",
+    "background: #8062ed; color: white; font-size: 20px; padding: 12px;"
+);
+
+console.log(
+    "%c Explore the universe. Discover the unknown.",
+    "color: #55c9ff; font-size: 13px;"
+);
