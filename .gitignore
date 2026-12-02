@@ -1,0 +1,18 @@
+# macOS files
+.DS_Store
+
+# VS Code settings
+.vscode/
+
+# Dependencies
+node_modules/
+
+# Environment variables and secret keys
+.env
+.env.local
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
