@@ -366,3 +366,111 @@ console.log(
     "%c Explore the universe. Discover the unknown.",
     "color: #55c9ff; font-size: 13px;"
 );
+// ==========================================
+// ORBIT - NASA API INTEGRATION
+// Astronomy Picture of the Day
+// ==========================================
+
+const NASA_API_KEY = "DEMO_KEY";
+
+const NASA_API_URL =
+    `https://api.nasa.gov/planetary/apod?api_key=${NASA_API_KEY}`;
+
+
+// HTML ELEMENTS
+
+const nasaImage = document.getElementById("nasaImage");
+const nasaTitle = document.getElementById("nasaTitle");
+const nasaDate = document.getElementById("nasaDate");
+const nasaExplanation = document.getElementById("nasaExplanation");
+const nasaCredit = document.getElementById("nasaCredit");
+const nasaLoading = document.getElementById("nasaLoading");
+
+
+// LOAD NASA DATA
+
+async function loadNASAData() {
+
+    try {
+
+        nasaLoading.textContent = "CONNECTING TO NASA...";
+
+        const response = await fetch(NASA_API_URL);
+
+        if (!response.ok) {
+            throw new Error("NASA API connection failed.");
+        }
+
+        const data = await response.json();
+
+        // TITLE
+        nasaTitle.textContent = data.title || "Space Discovery";
+
+        // DATE
+        nasaDate.textContent = data.date || "Date unavailable";
+
+        // EXPLANATION
+        nasaExplanation.textContent =
+            data.explanation || "No description available.";
+
+        // CREDIT
+        nasaCredit.textContent = data.copyright
+            ? `Image Credit: ${data.copyright}`
+            : "Image Credit: NASA";
+
+        // IMAGE OR VIDEO
+        if (data.media_type === "image" && data.url) {
+
+            nasaImage.onload = () => {
+                nasaImage.classList.add("loaded");
+                nasaLoading.style.display = "none";
+            };
+
+            nasaImage.onerror = () => {
+                nasaLoading.textContent =
+                    "NASA image could not be loaded.";
+            };
+
+            nasaImage.src = data.url;
+
+        } else if (data.media_type === "video" && data.url) {
+
+            nasaImage.classList.remove("loaded");
+            nasaLoading.textContent =
+                "Today's NASA discovery is a video. ";
+
+            const videoLink = document.createElement("a");
+            videoLink.href = data.url;
+            videoLink.target = "_blank";
+            videoLink.rel = "noopener noreferrer";
+            videoLink.textContent = "Watch NASA Video";
+            videoLink.style.color = "#b9aaff";
+
+            nasaLoading.appendChild(videoLink);
+
+        } else {
+
+            nasaLoading.textContent =
+                "NASA image is currently unavailable.";
+
+        }
+
+        console.log("NASA data loaded successfully!", data);
+
+    }
+
+    catch (error) {
+
+        console.error("NASA API Error:", error);
+
+        nasaLoading.textContent =
+            "Unable to connect to NASA. Please try again later.";
+
+    }
+
+}
+
+
+// START NASA API
+
+loadNASAData();
