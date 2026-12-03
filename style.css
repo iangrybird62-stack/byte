@@ -1113,3 +1113,73 @@ button {
         padding: 15px;
     }
 }
+/* ORBIT 3D Planet Explorer */
+
+.planet-3d-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: radial-gradient(circle at center, #14213d, #02030a 75%);
+    color: white;
+    overflow: hidden;
+}
+
+.planet-3d-modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+#planet3DViewer {
+    width: 100%;
+    height: 65vh;
+}
+
+#planet3DViewer canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+#closePlanet3D {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+    z-index: 10;
+    background: transparent;
+    color: white;
+    border: 1px solid white;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+#planet3DInfo {
+    text-align: center;
+    padding: 15px;
+    max-width: 700px;
+}
+
+#planet3DName {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+#planet3DDescription {
+    color: #c5d0e0;
+    line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+    #planet3DViewer {
+        height: 55vh;
+    }
+
+    #planet3DName {
+        font-size: 25px;
+    }
+}
