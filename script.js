@@ -568,7 +568,7 @@ function openPlanet3D(name) {
     loader.load(
         planetTextures[name],
         function (texture) {
-            texture.colorSpace = THREE.SRGBColorSpace;
+            
             material.map = texture;
             material.color.set(0xffffff);
             material.needsUpdate = true;
