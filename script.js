@@ -491,14 +491,7 @@ const planetData = {
 };
 
 const planetTextures = {
-    Mercury: "https://cloud.solarsystemscope.com/textures/download/2k_mercury.jpg",
-    Venus: "https://cloud.solarsystemscope.com/textures/download/2k_venus_surface.jpg",
-    Earth: "https://cloud.solarsystemscope.com/textures/download/2k_earth_daymap.jpg",
-    Mars: "https://cloud.solarsystemscope.com/textures/download/2k_mars.jpg",
-    Jupiter: "https://cloud.solarsystemscope.com/textures/download/2k_jupiter.jpg",
-    Saturn: "https://cloud.solarsystemscope.com/textures/download/2k_saturn.jpg",
-    Uranus: "https://cloud.solarsystemscope.com/textures/download/2k_uranus.jpg",
-    Neptune: "https://cloud.solarsystemscope.com/textures/download/2k_neptune.jpg"
+    
 };
 
 let planetRenderer = null;
