@@ -517,10 +517,16 @@ function openPlanet3D(name) {
 
     const geometry = new THREE.SphereGeometry(1, 64, 64);
 
-    const material = new THREE.MeshStandardMaterial({
-        color: getPlanetColor(name),
-        roughness: 0.85
-    });
+    const textureLoader = new THREE.TextureLoader();
+
+const planetTexture = textureLoader.load(
+    `assets/planets/${name.toLowerCase()}.png`
+);
+
+const material = new THREE.MeshStandardMaterial({
+    map: planetTexture,
+    roughness: 0.85
+});
 
     planetMesh = new THREE.Mesh(geometry, material);
     planetScene.add(planetMesh);
