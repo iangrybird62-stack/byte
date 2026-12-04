@@ -474,3 +474,97 @@ async function loadNASAData() {
 // START NASA API
 
 loadNASAData();
+// ORBIT 3D PLANET EXPLORER
+
+const planetData = {
+    Mercury: "The smallest planet, closest to the Sun.",
+    Venus: "A hot world covered with thick clouds.",
+    Earth: "Our beautiful home planet.",
+    Mars: "The red planet with giant volcanoes.",
+    Jupiter: "The largest planet in our Solar System.",
+    Saturn: "The magnificent planet with rings.",
+    Uranus: "An icy planet that rotates on its side.",
+    Neptune: "A distant blue world with powerful winds."
+};
+
+let planetScene, planetCamera, planetRenderer, planetMesh, planetAnimation;
+
+function openPlanet3D(name) {
+    const modal = document.getElementById("planet3DModal");
+    const viewer = document.getElementById("planet3DViewer");
+
+    modal.classList.add("active");
+    document.getElementById("planet3DName").textContent = name;
+    document.getElementById("planet3DDescription").textContent =
+        planetData[name] || "Explore this planet.";
+
+    if (planetRenderer) {
+        cancelAnimationFrame(planetAnimation);
+        planetRenderer.dispose();
+        viewer.innerHTML = "";
+    }
+
+    planetScene = new THREE.Scene();
+
+    planetCamera = new THREE.PerspectiveCamera(
+        45, viewer.clientWidth / viewer.clientHeight, 0.1, 100
+    );
+    planetCamera.position.z = 3.5;
+
+    planetRenderer = new THREE.WebGLRenderer({ antialias: true });
+    planetRenderer.setSize(viewer.clientWidth, viewer.clientHeight);
+    viewer.appendChild(planetRenderer.domElement);
+
+    const geometry = new THREE.SphereGeometry(1, 64, 64);
+
+    const material = new THREE.MeshStandardMaterial({
+        color: getPlanetColor(name),
+        roughness: 0.85
+    });
+
+    planetMesh = new THREE.Mesh(geometry, material);
+    planetScene.add(planetMesh);
+
+    const light = new THREE.PointLight(0xffffff, 2);
+    light.position.set(3, 3, 4);
+    planetScene.add(light);
+
+    planetScene.add(new THREE.AmbientLight(0xffffff, 0.5));
+
+    function animate() {
+        planetAnimation = requestAnimationFrame(animate);
+        planetMesh.rotation.y += 0.003;
+        planetRenderer.render(planetScene, planetCamera);
+    }
+
+    animate();
+}
+
+function getPlanetColor(name) {
+    const colors = {
+        Mercury: 0x999999,
+        Venus: 0xe5b66b,
+        Earth: 0x2878d0,
+        Mars: 0xc65332,
+        Jupiter: 0xc99a72,
+        Saturn: 0xd9c18b,
+        Uranus: 0x83d9df,
+        Neptune: 0x3155d9
+    };
+
+    return colors[name] || 0xffffff;
+}
+
+document.querySelectorAll(".planet-card").forEach(card => {
+    card.addEventListener("click", () => {
+        openPlanet3D(card.dataset.name);
+    });
+});
+
+document.getElementById("closePlanet3D").addEventListener("click", () => {
+    document.getElementById("planet3DModal").classList.remove("active");
+
+    if (planetAnimation) {
+        cancelAnimationFrame(planetAnimation);
+    }
+});
