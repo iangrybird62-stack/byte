@@ -1,303 +1,277 @@
-/* =========================================
-   ORBIT - COMPLETE 3D PLANET EXPLORER
-   ========================================= */
-
 document.addEventListener("DOMContentLoaded", () => {
-
-    const planetData = {
+    const planets = {
         Mercury: {
-            description: "The smallest planet and closest to the Sun.",
-            texture: "assets/planets/mercury.png"
+            color: "#888078",
+            type: "rock",
+            description: "The smallest planet, closest to the Sun."
         },
         Venus: {
-            description: "A hot planet covered by thick clouds.",
-            texture: "assets/planets/venus.png"
+            color: "#d9a45e",
+            type: "cloud",
+            description: "A hot world covered with thick clouds."
         },
         Earth: {
-            description: "Our home planet, filled with life and oceans.",
-            texture: "assets/planets/earth.png"
+            color: "#2476c7",
+            type: "earth",
+            description: "Our home planet, with oceans and continents."
         },
         Mars: {
-            description: "The Red Planet, home to Olympus Mons.",
-            texture: "assets/planets/mars.png"
+            color: "#bd5738",
+            type: "rock",
+            description: "The Red Planet, home to Olympus Mons."
         },
         Jupiter: {
-            description: "The largest planet, famous for its Great Red Spot.",
-            texture: "assets/planets/jupiter.png"
+            color: "#c49a72",
+            type: "bands",
+            description: "The largest planet, famous for its Great Red Spot."
         },
         Saturn: {
-            description: "A gas giant famous for its magnificent rings.",
-            texture: "assets/planets/saturn.png"
+            color: "#d8c08e",
+            type: "bands",
+            description: "A gas giant with magnificent rings."
         },
         Uranus: {
-            description: "An icy planet that rotates on its side.",
-            texture: "assets/planets/uranus.png"
+            color: "#83cbd1",
+            type: "bands",
+            description: "An ice giant that rotates on its side."
         },
         Neptune: {
-            description: "A distant blue planet with powerful winds.",
-            texture: "assets/planets/neptune.png"
+            color: "#3156b5",
+            type: "bands",
+            description: "A distant blue world with powerful winds."
         }
-    };
-
-    const colors = {
-        Mercury: 0x999999,
-        Venus: 0xd9ad76,
-        Earth: 0x2878d0,
-        Mars: 0xc65332,
-        Jupiter: 0xc99a72,
-        Saturn: 0xd9c18b,
-        Uranus: 0x83d9df,
-        Neptune: 0x3155d9
     };
 
     const modal = document.getElementById("planet3DModal");
     const viewer = document.getElementById("planet3DViewer");
     const closeButton = document.getElementById("closePlanet3D");
-    const nameElement = document.getElementById("planet3DName");
-    const descriptionElement = document.getElementById("planet3DDescription");
+    const title = document.getElementById("planet3DName");
+    const description = document.getElementById("planet3DDescription");
 
-    if (!modal || !viewer || !closeButton) {
-        console.error("ORBIT: Planet viewer HTML elements are missing.");
+    if (!modal || !viewer || !closeButton || !window.THREE) {
+        console.error("ORBIT: Check the 3D modal HTML and Three.js script.");
         return;
     }
 
-    if (!window.THREE) {
-        console.error("ORBIT: Three.js library is not loaded.");
-        return;
-    }
-
-    let renderer = null;
-    let animationId = null;
-    let currentScene = null;
-    let currentPlanet = null;
-    let currentCamera = null;
-    let currentMaterial = null;
-    let currentRing = null;
+    let renderer, scene, camera, sphere, animationId;
     let dragging = false;
-    let previousX = 0;
-    let previousY = 0;
+    let lastX = 0;
+    let lastY = 0;
 
-    const textureLoader = new THREE.TextureLoader();
+    function makeTexture(name) {
+        const info = planets[name];
+        const canvas = document.createElement("canvas");
+        canvas.width = 1024;
+        canvas.height = 512;
 
-    function stopViewer() {
-        if (animationId) {
-            cancelAnimationFrame(animationId);
-            animationId = null;
+        const ctx = canvas.getContext("2d");
+        const base = info.color;
+
+        ctx.fillStyle = base;
+        ctx.fillRect(0, 0, 1024, 512);
+
+        if (info.type === "earth") {
+            ctx.fillStyle = "#237a45";
+            for (let i = 0; i < 28; i++) {
+                const x = Math.random() * 1024;
+                const y = Math.random() * 512;
+                ctx.beginPath();
+                ctx.ellipse(x, y, 15 + Math.random() * 55,
+                    8 + Math.random() * 30, Math.random() * 3, 0,
+                    Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.fillStyle = "rgba(255,255,255,0.65)";
+            for (let i = 0; i < 80; i++) {
+                ctx.beginPath();
+                ctx.arc(Math.random() * 1024,
+                    Math.random() * 512, Math.random() * 4, 0,
+                    Math.PI * 2);
+                ctx.fill();
+            }
         }
 
+        if (info.type === "bands") {
+            for (let y = 0; y < 512; y += 12 + Math.random() * 25) {
+                ctx.fillStyle = `rgba(255,255,255,${Math.random() * 0.3})`;
+                ctx.fillRect(0, y, 1024, 5 + Math.random() * 22);
+                ctx.fillStyle = `rgba(0,0,0,${Math.random() * 0.18})`;
+                ctx.fillRect(0, y + 5, 1024, 4 + Math.random() * 12);
+            }
+
+            if (name === "Jupiter") {
+                ctx.fillStyle = "#a64c32";
+                ctx.beginPath();
+                ctx.ellipse(690, 285, 65, 28, -0.15, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        if (info.type === "rock" || info.type === "cloud") {
+            for (let i = 0; i < 1000; i++) {
+                ctx.fillStyle = Math.random() > 0.5
+                    ? "rgba(255,255,255,0.12)"
+                    : "rgba(0,0,0,0.13)";
+                ctx.beginPath();
+                ctx.arc(Math.random() * 1024,
+                    Math.random() * 512, 1 + Math.random() * 9,
+                    0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        return new THREE.CanvasTexture(canvas);
+    }
+
+    function cleanup() {
+        if (animationId) cancelAnimationFrame(animationId);
         if (renderer) {
             renderer.dispose();
             renderer.domElement.remove();
-            renderer = null;
         }
-
-        if (currentScene) {
-            currentScene.traverse((object) => {
-                if (object.geometry) object.geometry.dispose();
-
-                if (object.material) {
-                    const materials = Array.isArray(object.material)
-                        ? object.material
-                        : [object.material];
-
-                    materials.forEach((material) => {
-                        if (material.map) material.map.dispose();
-                        material.dispose();
+        if (scene) {
+            scene.traverse(obj => {
+                if (obj.geometry) obj.geometry.dispose();
+                if (obj.material) {
+                    const mats = Array.isArray(obj.material)
+                        ? obj.material : [obj.material];
+                    mats.forEach(mat => {
+                        if (mat.map) mat.map.dispose();
+                        mat.dispose();
                     });
                 }
             });
         }
-
-        currentScene = null;
-        currentPlanet = null;
-        currentCamera = null;
-        currentMaterial = null;
-        currentRing = null;
+        renderer = scene = camera = sphere = null;
+        animationId = null;
         viewer.innerHTML = "";
     }
 
-    function openPlanet3D(name) {
-        const data = planetData[name];
+    function openPlanet(name) {
+        if (!planets[name]) return;
 
-        if (!data) return;
-
-        stopViewer();
-
+        cleanup();
         modal.classList.add("active");
+        title.textContent = name;
+        description.textContent = planets[name].description;
 
-        nameElement.textContent = name;
-        descriptionElement.textContent = data.description;
+        scene = new THREE.Scene();
 
-        const width = Math.max(viewer.clientWidth, 300);
-        const height = Math.max(viewer.clientHeight, 300);
-
-        currentScene = new THREE.Scene();
-
-        currentCamera = new THREE.PerspectiveCamera(
+        camera = new THREE.PerspectiveCamera(
             45,
-            width / height,
+            viewer.clientWidth / viewer.clientHeight,
             0.1,
             100
         );
-
-        currentCamera.position.z = 3.4;
+        camera.position.z = 3.4;
 
         renderer = new THREE.WebGLRenderer({
             antialias: true,
             alpha: true
         });
-
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-        renderer.setSize(width, height);
-        renderer.outputEncoding = THREE.sRGBEncoding;
-
+        renderer.setSize(viewer.clientWidth, viewer.clientHeight);
         viewer.appendChild(renderer.domElement);
 
         const geometry = new THREE.SphereGeometry(1, 96, 96);
+        const texture = makeTexture(name);
 
-        currentMaterial = new THREE.MeshStandardMaterial({
-            color: colors[name],
-            roughness: 0.9,
-            metalness: 0
+        const material = new THREE.MeshStandardMaterial({
+            map: texture,
+            roughness: 0.9
         });
 
-        currentPlanet = new THREE.Mesh(geometry, currentMaterial);
-        currentScene.add(currentPlanet);
+        sphere = new THREE.Mesh(geometry, material);
+        scene.add(sphere);
 
-        const sunlight = new THREE.DirectionalLight(0xffffff, 2.5);
-        sunlight.position.set(4, 3, 5);
-        currentScene.add(sunlight);
-
-        currentScene.add(new THREE.AmbientLight(0xffffff, 0.65));
-
-        // Load local planet texture
-        textureLoader.load(
-            data.texture,
-            (texture) => {
-                texture.encoding = THREE.sRGBEncoding;
-                currentMaterial.map = texture;
-                currentMaterial.color.set(0xffffff);
-                currentMaterial.needsUpdate = true;
-            },
-            undefined,
-            (error) => {
-                console.error(name + " texture could not load:", error);
-                descriptionElement.textContent =
-                    data.description + " (Texture unavailable - check image path.)";
-            }
-        );
-
-        // Saturn rings
         if (name === "Saturn") {
-            const ringGeometry = new THREE.RingGeometry(1.25, 1.85, 96);
-
-            const ringMaterial = new THREE.MeshStandardMaterial({
-                color: 0xcbb58b,
-                side: THREE.DoubleSide,
-                transparent: true,
-                opacity: 0.85
-            });
-
-            currentRing = new THREE.Mesh(ringGeometry, ringMaterial);
-            currentRing.rotation.x = Math.PI / 2.4;
-            currentPlanet.add(currentRing);
+            const ring = new THREE.Mesh(
+                new THREE.RingGeometry(1.25, 1.8, 100),
+                new THREE.MeshStandardMaterial({
+                    color: "#cdbb91",
+                    side: THREE.DoubleSide,
+                    transparent: true,
+                    opacity: 0.8
+                })
+            );
+            ring.rotation.x = Math.PI / 2.4;
+            sphere.add(ring);
         }
 
-        // Drag to rotate
+        const light = new THREE.DirectionalLight(0xffffff, 2.2);
+        light.position.set(4, 3, 5);
+        scene.add(light);
+        scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+
         const canvas = renderer.domElement;
-
-        canvas.style.cursor = "grab";
         canvas.style.touchAction = "none";
+        canvas.style.cursor = "grab";
 
-        canvas.addEventListener("pointerdown", (event) => {
+        canvas.addEventListener("pointerdown", e => {
             dragging = true;
-            previousX = event.clientX;
-            previousY = event.clientY;
+            lastX = e.clientX;
+            lastY = e.clientY;
+            canvas.setPointerCapture(e.pointerId);
             canvas.style.cursor = "grabbing";
-            canvas.setPointerCapture(event.pointerId);
         });
 
-        canvas.addEventListener("pointermove", (event) => {
-            if (!dragging || !currentPlanet) return;
-
-            const dx = event.clientX - previousX;
-            const dy = event.clientY - previousY;
-
-            currentPlanet.rotation.y += dx * 0.008;
-            currentPlanet.rotation.x += dy * 0.008;
-
-            previousX = event.clientX;
-            previousY = event.clientY;
+        canvas.addEventListener("pointermove", e => {
+            if (!dragging || !sphere) return;
+            sphere.rotation.y += (e.clientX - lastX) * 0.008;
+            sphere.rotation.x += (e.clientY - lastY) * 0.008;
+            lastX = e.clientX;
+            lastY = e.clientY;
         });
 
-        function stopDragging() {
+        function release() {
             dragging = false;
             canvas.style.cursor = "grab";
         }
 
-        canvas.addEventListener("pointerup", stopDragging);
-        canvas.addEventListener("pointercancel", stopDragging);
+        canvas.addEventListener("pointerup", release);
+        canvas.addEventListener("pointercancel", release);
 
-        // Zoom with mouse wheel
-        canvas.addEventListener("wheel", (event) => {
-            event.preventDefault();
-
-            currentCamera.position.z += event.deltaY * 0.003;
-
-            currentCamera.position.z = Math.max(
-                1.6,
-                Math.min(7, currentCamera.position.z)
-            );
+        canvas.addEventListener("wheel", e => {
+            e.preventDefault();
+            camera.position.z = Math.max(1.6,
+                Math.min(7, camera.position.z + e.deltaY * 0.003));
         }, { passive: false });
 
-        // Automatic rotation
         function animate() {
             animationId = requestAnimationFrame(animate);
-
-            if (currentPlanet && !dragging) {
-                currentPlanet.rotation.y += 0.003;
-            }
-
-            renderer.render(currentScene, currentCamera);
+            if (!dragging && sphere) sphere.rotation.y += 0.003;
+            renderer.render(scene, camera);
         }
 
         animate();
     }
 
-    // Planet card click events
-    document.querySelectorAll(".planet-card").forEach((card) => {
+    document.querySelectorAll(".planet-card").forEach(card => {
         card.addEventListener("click", () => {
-            const name = card.dataset.name;
-            openPlanet3D(name);
+            openPlanet(card.dataset.name);
         });
     });
 
-    // Close viewer
     closeButton.addEventListener("click", () => {
         modal.classList.remove("active");
-        stopViewer();
+        cleanup();
     });
 
-    // Close with Escape key
-    document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && modal.classList.contains("active")) {
+    document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && modal.classList.contains("active")) {
             modal.classList.remove("active");
-            stopViewer();
+            cleanup();
         }
     });
 
-    // Resize viewer
     window.addEventListener("resize", () => {
-        if (!renderer || !currentCamera) return;
-
-        const width = Math.max(viewer.clientWidth, 300);
-        const height = Math.max(viewer.clientHeight, 300);
-
-        currentCamera.aspect = width / height;
-        currentCamera.updateProjectionMatrix();
-
-        renderer.setSize(width, height);
+        if (!renderer || !camera) return;
+        const w = Math.max(viewer.clientWidth, 300);
+        const h = Math.max(viewer.clientHeight, 300);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
     });
 
-    console.log("ORBIT 3D Planet Explorer Ready!");
+    console.log("ORBIT Planet Explorer Ready!");
 });
