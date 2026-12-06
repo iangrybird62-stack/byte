@@ -264,18 +264,44 @@
             scene.add(new THREE.AmbientLight(0xffffff, 0.55));
 
             if (name === "Saturn") {
-                const ring = new THREE.Mesh(
-                    new THREE.RingGeometry(1.25, 1.8, 96),
-                    new THREE.MeshBasicMaterial({
-                        color: 0xcbb68c,
-                        side: THREE.DoubleSide,
-                        transparent: true,
-                        opacity: 0.8
-                    })
-                );
-                ring.rotation.x = Math.PI / 2.4;
-                planet.add(ring);
-            }
+               if (name === "Saturn") {
+    const ringGroup = new THREE.Group();
+
+    const ringLayers = [
+        { inner: 1.18, outer: 1.32, color: 0x8f7652, opacity: 0.85 },
+        { inner: 1.34, outer: 1.48, color: 0xd8c49a, opacity: 0.95 },
+        { inner: 1.50, outer: 1.57, color: 0x756044, opacity: 0.55 },
+        { inner: 1.61, outer: 1.78, color: 0xc9b28a, opacity: 0.85 },
+        { inner: 1.80, outer: 1.92, color: 0x9c8767, opacity: 0.65 }
+    ];
+
+    ringLayers.forEach(layer => {
+        const ringGeometry = new THREE.RingGeometry(
+            layer.inner,
+            layer.outer,
+            160
+        );
+
+        const ringMaterial = new THREE.MeshStandardMaterial({
+            color: layer.color,
+            side: THREE.DoubleSide,
+            transparent: true,
+            opacity: layer.opacity,
+            roughness: 0.9,
+            metalness: 0
+        });
+
+        const ringMesh = new THREE.Mesh(
+            ringGeometry,
+            ringMaterial
+        );
+
+        ringGroup.add(ringMesh);
+    });
+
+    ringGroup.rotation.x = Math.PI / 2.4;
+    planet.add(ringGroup);
+}
 
             let dragging = false;
             let previousX = 0;
