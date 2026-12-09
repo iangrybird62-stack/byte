@@ -95,4 +95,4 @@ No license file is included in the repository. Add one (for example MIT) if you 
 
 ---
 
-Made for space enthusiasts ✦
+Made for space enthusiasts ✦.
