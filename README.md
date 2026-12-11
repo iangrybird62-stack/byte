@@ -96,3 +96,5 @@ No license file is included in the repository. Add one (for example MIT) if you 
 ---
 
 Made for space enthusiasts ✦
+Author @iangrybird62-stack Raj Kumar 
+a curious and creative engineering student.
