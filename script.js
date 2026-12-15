@@ -830,4 +830,4 @@ document.addEventListener("DOMContentLoaded", () => {
 
     loadNASAImage();
 
-});;
+});
