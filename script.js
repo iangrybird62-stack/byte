@@ -71,7 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
             distance: "2.871 billion km",
             temperature: "-195°C",
             type: "Ice Giant",
-            moons: "28"
+            moons: "29"
         },
         Neptune: {
             color: "#3156b5",
@@ -81,6 +81,142 @@ document.addEventListener("DOMContentLoaded", () => {
             temperature: "-200°C",
             type: "Ice Giant",
             moons: "16"
+        }
+    };
+
+
+    // ----------------------------------------
+    // DETAILED PLANET INFORMATION
+    // ----------------------------------------
+
+    const planetDetails = {
+        Mercury: {
+            overview: "Mercury is the smallest planet in the Solar System and the closest to the Sun, only slightly larger than Earth's Moon. It has almost no atmosphere to trap heat, so its sunlit side reaches about 430°C while the night side drops to around -180°C, one of the largest temperature swings of any planet. Its surface is covered in craters and looks very much like the Moon.",
+            dayLength: "59 Earth days (rotation); 176 Earth days sunrise to sunrise",
+            yearLength: "88 Earth days",
+            gravity: "3.7 m/s² (about 38% of Earth)",
+            mass: "3.30 × 10²³ kg (5.5% of Earth)",
+            atmosphere: "Extremely thin exosphere of oxygen, sodium, hydrogen, helium and potassium",
+            composition: "Large iron core (about 85% of the planet's radius), rocky mantle and crust",
+            facts: [
+                "A year on Mercury is shorter than one of its own days from sunrise to sunrise.",
+                "Despite being closest to the Sun, it is not the hottest planet. Venus is.",
+                "Ice has been found in permanently shadowed craters near its poles.",
+                "Its largest feature, the Caloris Basin, is about 1,550 km wide."
+            ],
+            missions: "Mariner 10 (1974–75), MESSENGER (orbited 2011–2015), BepiColombo (ESA/JAXA, arriving 2026)"
+        },
+        Venus: {
+            overview: "Venus is Earth's closest planetary neighbour and nearly the same size, but it is a hellish world. A thick carbon dioxide atmosphere causes a runaway greenhouse effect, making the surface hot enough to melt lead. Dense clouds of sulfuric acid hide the surface, and the air pressure at the ground is about 90 times that of Earth.",
+            dayLength: "243 Earth days (rotation, retrograde)",
+            yearLength: "225 Earth days",
+            gravity: "8.9 m/s² (about 90% of Earth)",
+            mass: "4.87 × 10²⁴ kg (81.5% of Earth)",
+            atmosphere: "About 96% carbon dioxide, 3.5% nitrogen, with clouds of sulfuric acid",
+            composition: "Rocky planet with an iron core, a mantle and a volcanic crust",
+            facts: [
+                "Venus spins backwards, so the Sun rises in the west and sets in the east.",
+                "A day on Venus (243 Earth days) is longer than its year (225 Earth days).",
+                "It has more volcanoes than any other planet in the Solar System.",
+                "It is the hottest planet, with a surface temperature of about 465°C."
+            ],
+            missions: "Venera series (USSR), Magellan (NASA, radar mapping), Akatsuki (Japan); DAVINCI and VERITAS (NASA) and EnVision (ESA) are planned"
+        },
+        Earth: {
+            overview: "Earth is the third planet from the Sun and the only place in the universe known to support life. About 71% of its surface is covered by liquid water, and its atmosphere, magnetic field and moderate distance from the Sun keep conditions stable. Earth is also the densest planet in the Solar System and is still geologically active, with moving tectonic plates, volcanoes and earthquakes.",
+            dayLength: "24 hours (23 h 56 min for one rotation)",
+            yearLength: "365.25 days",
+            gravity: "9.8 m/s²",
+            mass: "5.97 × 10²⁴ kg",
+            atmosphere: "About 78% nitrogen, 21% oxygen, plus argon, carbon dioxide and water vapour",
+            composition: "Iron-nickel core, silicate mantle and a thin crust, with liquid water oceans",
+            facts: [
+                "Earth's magnetic field protects life from harmful solar wind and radiation.",
+                "The Moon stabilises Earth's tilt and causes ocean tides.",
+                "Earth is about 4.5 billion years old.",
+                "Its rotation is gradually slowing, adding roughly 2 milliseconds to the day each century."
+            ],
+            missions: "Thousands of satellites, the International Space Station, and Earth-observation missions such as Landsat and Sentinel"
+        },
+        Mars: {
+            overview: "Mars is the red planet, coloured by iron oxide (rust) in its dust and rocks. It is a cold, dry desert world with a thin atmosphere, yet it shows clear signs of an ancient wetter past, including dried-up river valleys and lake beds. Mars is home to Olympus Mons, the tallest volcano in the Solar System, and Valles Marineris, one of the largest canyon systems known.",
+            dayLength: "24 hours 37 minutes",
+            yearLength: "687 Earth days",
+            gravity: "3.7 m/s² (about 38% of Earth)",
+            mass: "6.42 × 10²³ kg (10.7% of Earth)",
+            atmosphere: "About 95% carbon dioxide, with nitrogen and argon. Pressure is under 1% of Earth's",
+            composition: "Rocky planet with an iron-rich core, a mantle and a basaltic crust",
+            facts: [
+                "Olympus Mons is about 22 km high, nearly three times the height of Mount Everest.",
+                "Mars has two small moons, Phobos and Deimos, which may be captured asteroids.",
+                "Water ice exists at its poles and under the surface.",
+                "Dust storms can grow to cover the entire planet."
+            ],
+            missions: "Viking, Pathfinder, Spirit, Opportunity, Curiosity, Perseverance with the Ingenuity helicopter, Mangalyaan (India), Hope (UAE), Tianwen-1 (China)"
+        },
+        Jupiter: {
+            overview: "Jupiter is the largest planet in the Solar System, more than twice as massive as all the other planets combined. It is a gas giant made mostly of hydrogen and helium, with no solid surface. Its swirling cloud bands and the Great Red Spot, a storm larger than Earth that has raged for centuries, make it one of the most striking planets.",
+            dayLength: "About 9 hours 56 minutes (fastest rotation of any planet)",
+            yearLength: "About 11.9 Earth years",
+            gravity: "24.8 m/s² (about 2.5 times Earth)",
+            mass: "1.90 × 10²⁷ kg (318 times Earth)",
+            atmosphere: "About 90% hydrogen and 10% helium, with traces of methane, ammonia and water",
+            composition: "Hydrogen and helium envelope around a dense core, with metallic hydrogen deeper inside",
+            facts: [
+                "Over 1,300 Earths could fit inside Jupiter.",
+                "Its four large moons, Io, Europa, Ganymede and Callisto, were found by Galileo in 1610.",
+                "Ganymede is the largest moon in the Solar System, bigger than Mercury.",
+                "Europa is thought to hide a vast salty ocean beneath its icy crust."
+            ],
+            missions: "Pioneer, Voyager, Galileo, Juno (in orbit), and Europa Clipper and JUICE heading to its moons"
+        },
+        Saturn: {
+            overview: "Saturn is the second-largest planet and the most famous for its spectacular ring system, made of billions of pieces of ice and rock ranging from tiny grains to house-sized chunks. Like Jupiter, it is a gas giant of hydrogen and helium. It is so light for its size that its average density is lower than water.",
+            dayLength: "About 10 hours 33 minutes",
+            yearLength: "About 29.5 Earth years",
+            gravity: "10.4 m/s² (about 107% of Earth)",
+            mass: "5.68 × 10²⁶ kg (95 times Earth)",
+            atmosphere: "About 96% hydrogen and 3% helium, with traces of methane and ammonia",
+            composition: "Hydrogen and helium envelope around a rocky and icy core",
+            facts: [
+                "Saturn's rings are only about 10 metres thick in places, though they span hundreds of thousands of kilometres.",
+                "A giant hexagon-shaped storm sits at its north pole.",
+                "Titan, its largest moon, has a thick atmosphere and lakes of liquid methane.",
+                "Enceladus shoots plumes of water from an ocean under its ice."
+            ],
+            missions: "Pioneer 11, Voyager 1 and 2, Cassini–Huygens (2004–2017); Dragonfly (NASA) will fly to Titan"
+        },
+        Uranus: {
+            overview: "Uranus is an ice giant that rotates on its side, tilted about 98 degrees, so its poles take turns pointing at the Sun during its long orbit. Its pale blue-green colour comes from methane in the atmosphere. It has faint rings and is one of the coldest planets, with a minimum temperature near -224°C.",
+            dayLength: "About 17 hours 14 minutes (retrograde)",
+            yearLength: "About 84 Earth years",
+            gravity: "8.9 m/s² (about 89% of Earth)",
+            mass: "8.68 × 10²⁵ kg (14.5 times Earth)",
+            atmosphere: "About 83% hydrogen, 15% helium and 2% methane",
+            composition: "Icy mantle of water, ammonia and methane around a small rocky core",
+            facts: [
+                "It was the first planet discovered with a telescope, by William Herschel in 1781.",
+                "Its seasons last about 21 years each because of its extreme tilt.",
+                "Its moons are named after characters from Shakespeare and Alexander Pope.",
+                "Only one spacecraft, Voyager 2 (1986), has ever visited it."
+            ],
+            missions: "Voyager 2 (flyby in 1986). A dedicated Uranus orbiter is a top priority for future missions"
+        },
+        Neptune: {
+            overview: "Neptune is the farthest known planet from the Sun, a dark, cold and windy ice giant. Its deep blue colour comes from methane in the atmosphere, along with another unknown component. Neptune has the fastest winds in the Solar System, reaching over 2,000 km/h, and it was the first planet found through mathematical prediction rather than observation.",
+            dayLength: "About 16 hours 6 minutes",
+            yearLength: "About 165 Earth years",
+            gravity: "11.2 m/s² (about 114% of Earth)",
+            mass: "1.02 × 10²⁶ kg (17 times Earth)",
+            atmosphere: "About 80% hydrogen, 19% helium and 1% methane",
+            composition: "Icy mantle of water, ammonia and methane around a rocky core",
+            facts: [
+                "Neptune was discovered in 1846 after its position was calculated from Uranus's orbit.",
+                "It completed its first full orbit since discovery in 2011.",
+                "Its largest moon, Triton, orbits backwards and is likely a captured Kuiper Belt object.",
+                "The Great Dark Spot seen by Voyager 2 was a storm the size of Earth."
+            ],
+            missions: "Voyager 2 (flyby in 1989) is the only spacecraft to have visited Neptune"
         }
     };
 
@@ -228,6 +364,7 @@ document.addEventListener("DOMContentLoaded", () => {
     function showPlanetInfo(name) {
 
         const data = planets[name];
+        const extra = planetDetails[name] || {};
 
         if (!data) return;
 
@@ -236,18 +373,44 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         if (description) {
+
+            const facts = (extra.facts || [])
+                .map(fact => `<li>${fact}</li>`)
+                .join("");
+
             description.innerHTML = `
-                <p>${data.description}</p>
+                <p class="planet-overview">${extra.overview || data.description}</p>
 
                 <div class="planet-facts">
-                    <p><strong>DIAMETER</strong><br>${data.diameter}</p>
-                    <p><strong>DISTANCE FROM SUN</strong><br>${data.distance}</p>
-                    <p><strong>AVERAGE TEMPERATURE</strong><br>${data.temperature}</p>
-                    <p><strong>PLANET TYPE</strong><br>${data.type}</p>
-                    <p><strong>KNOWN MOONS</strong><br>${data.moons}</p>
+                    <div><strong>DIAMETER</strong><span>${data.diameter}</span></div>
+                    <div><strong>DISTANCE FROM SUN</strong><span>${data.distance}</span></div>
+                    <div><strong>AVG TEMPERATURE</strong><span>${data.temperature}</span></div>
+                    <div><strong>PLANET TYPE</strong><span>${data.type}</span></div>
+                    <div><strong>KNOWN MOONS</strong><span>${data.moons}</span></div>
+                    <div><strong>DAY LENGTH</strong><span>${extra.dayLength || "--"}</span></div>
+                    <div><strong>YEAR LENGTH</strong><span>${extra.yearLength || "--"}</span></div>
+                    <div><strong>GRAVITY</strong><span>${extra.gravity || "--"}</span></div>
+                    <div><strong>MASS</strong><span>${extra.mass || "--"}</span></div>
                 </div>
+
+                <h4 class="planet-sub">ATMOSPHERE</h4>
+                <p>${extra.atmosphere || "--"}</p>
+
+                <h4 class="planet-sub">COMPOSITION</h4>
+                <p>${extra.composition || "--"}</p>
+
+                <h4 class="planet-sub">DID YOU KNOW?</h4>
+                <ul class="planet-fact-list">${facts}</ul>
+
+                <h4 class="planet-sub">MISSIONS</h4>
+                <p>${extra.missions || "--"}</p>
+
+                <p class="planet-hint">Drag to rotate · Scroll to zoom</p>
             `;
         }
+
+        const info = document.getElementById("planet3DInfo");
+        if (info) info.scrollTop = 0;
     }
 
     // ----------------------------------------
