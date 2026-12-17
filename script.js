@@ -716,6 +716,73 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // ----------------------------------------
+    // SOLAR SYSTEM PLANETS (ENTER THE UNKNOWN)
+    // Hover = show name, Click = open planet details
+    // ----------------------------------------
+
+    const solarSystem = document.getElementById("solarSystem");
+
+    if (solarSystem) {
+
+        const tooltip = document.createElement("div");
+        tooltip.className = "planet-tooltip";
+        document.body.appendChild(tooltip);
+
+        function moveTooltip(event) {
+            tooltip.style.left = event.clientX + 16 + "px";
+            tooltip.style.top = event.clientY + 16 + "px";
+        }
+
+        solarSystem.addEventListener("mouseover", event => {
+
+            const planet = event.target.closest(".planet");
+            if (!planet) return;
+
+            const name = planet.dataset.planet;
+            const info = planets[name];
+
+            tooltip.innerHTML =
+                `<strong>${name}</strong>` +
+                `<span>${info ? info.type : ""} · Click to explore</span>`;
+
+            tooltip.classList.add("visible");
+            solarSystem.classList.add("paused");
+            moveTooltip(event);
+        });
+
+        solarSystem.addEventListener("mousemove", event => {
+            if (tooltip.classList.contains("visible")) {
+                moveTooltip(event);
+            }
+        });
+
+        solarSystem.addEventListener("mouseout", event => {
+
+            const planet = event.target.closest(".planet");
+            if (!planet) return;
+
+            if (event.relatedTarget && planet.contains(event.relatedTarget)) return;
+
+            tooltip.classList.remove("visible");
+            solarSystem.classList.remove("paused");
+        });
+
+        solarSystem.addEventListener("click", event => {
+
+            const planet = event.target.closest(".planet");
+            if (!planet) return;
+
+            const name = planet.dataset.planet;
+
+            if (name && planets[name]) {
+                tooltip.classList.remove("visible");
+                solarSystem.classList.remove("paused");
+                openPlanet(name);
+            }
+        });
+    }
+
+    // ----------------------------------------
     // CLOSE VIEWER
     // ----------------------------------------
 
