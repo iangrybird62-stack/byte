@@ -31,6 +31,7 @@
             <a href="#home" class="active">Home</a>
             <a href="#explore">Explore</a>
             <a href="#planets">Planets</a>
+            <a href="#moons">Moons</a>
             <a href="#missions">Missions</a>
             <a href="#nasa">NASA Today</a>
         </nav>
@@ -131,7 +132,7 @@
 
                 <div class="solar-system" id="solarSystem">
 
-                    <div class="solar-sun"></div>
+                    <div class="solar-sun" data-planet="Sun"></div>
 
                     <div class="planet-orbit mercury-orbit">
                         <div class="planet mercury" data-planet="Mercury"></div>
@@ -174,7 +175,29 @@
                         Eight planets orbit our Sun, each with
                         its own unique characteristics and mysteries.
                     </p>
-                    <p class="hint">Select a planet below to explore it.</p>
+                    <p class="hint">Hover over the Sun or a planet to see its name, click to explore it.</p>
+
+                    <div class="orbit-controls">
+                        <div class="orbit-control-row">
+                            <label for="speedSlider">TIME SPEED</label>
+                            <span id="speedValue"></span>
+                        </div>
+                        <input type="range" id="speedSlider" min="0" max="100" value="42">
+
+                        <div class="orbit-buttons">
+                            <button type="button" id="orbitPause" class="orbit-btn">⏸ Pause</button>
+                            <label class="orbit-switch">
+                                <input type="checkbox" id="orbitToggle" checked>
+                                <span>Orbit lines</span>
+                            </label>
+                        </div>
+
+                        <p class="orbit-clock" id="orbitClock"></p>
+                        <p class="orbit-note">
+                            Orbit speeds follow each planet's real orbital period.
+                            Distances are not to scale.
+                        </p>
+                    </div>
                 </div>
 
             </div>
@@ -270,6 +293,81 @@
                     <p>A distant world with incredibly strong winds.</p>
                     <button class="explore-planet" data-planet="Neptune">
                         Explore Planet ↗
+                    </button>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Moons and Dwarf Planets Section -->
+        <section class="section moons-section" id="moons">
+
+            <div class="section-heading">
+                <span class="eyebrow">WORLDS WITHIN WORLDS</span>
+                <h2>MOONS &amp; <span>DWARF PLANETS</span></h2>
+                <p>Icy oceans, volcanic fire and frozen worlds at the edge of the Solar System.</p>
+            </div>
+
+            <div class="planet-grid body-grid" id="bodyGrid">
+
+                <article class="planet-card" data-name="Moon">
+                    <div class="planet-image moon-image"></div>
+                    <span class="planet-number">01 / MOON OF EARTH</span>
+                    <h3>The Moon</h3>
+                    <p>Earth's only natural satellite, visited by twelve astronauts.</p>
+                    <button class="explore-planet" data-planet="Moon">
+                        Explore ↗
+                    </button>
+                </article>
+
+                <article class="planet-card" data-name="Europa">
+                    <div class="planet-image europa-image"></div>
+                    <span class="planet-number">02 / MOON OF JUPITER</span>
+                    <h3>Europa</h3>
+                    <p>An icy world hiding a deep salty ocean beneath its surface.</p>
+                    <button class="explore-planet" data-planet="Europa">
+                        Explore ↗
+                    </button>
+                </article>
+
+                <article class="planet-card" data-name="Titan">
+                    <div class="planet-image titan-image"></div>
+                    <span class="planet-number">03 / MOON OF SATURN</span>
+                    <h3>Titan</h3>
+                    <p>A moon with thick orange air and lakes of liquid methane.</p>
+                    <button class="explore-planet" data-planet="Titan">
+                        Explore ↗
+                    </button>
+                </article>
+
+                <article class="planet-card" data-name="Io">
+                    <div class="planet-image io-image"></div>
+                    <span class="planet-number">04 / MOON OF JUPITER</span>
+                    <h3>Io</h3>
+                    <p>A fiery world with more than 400 active volcanoes.</p>
+                    <button class="explore-planet" data-planet="Io">
+                        Explore ↗
+                    </button>
+                </article>
+
+                <article class="planet-card" data-name="Pluto">
+                    <div class="planet-image pluto-image"></div>
+                    <span class="planet-number">05 / DWARF PLANET</span>
+                    <h3>Pluto</h3>
+                    <p>A frozen world with a giant heart-shaped plain of nitrogen ice.</p>
+                    <button class="explore-planet" data-planet="Pluto">
+                        Explore ↗
+                    </button>
+                </article>
+
+                <article class="planet-card" data-name="Ceres">
+                    <div class="planet-image ceres-image"></div>
+                    <span class="planet-number">06 / DWARF PLANET</span>
+                    <h3>Ceres</h3>
+                    <p>The largest object in the asteroid belt, with bright salt spots.</p>
+                    <button class="explore-planet" data-planet="Ceres">
+                        Explore ↗
                     </button>
                 </article>
 
@@ -413,5 +511,3 @@
     <script src="script.js"></script>
 </body>
 </html>
-<h1></h1>
-<h2></h2>
