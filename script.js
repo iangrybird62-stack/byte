@@ -10,6 +10,74 @@ document.addEventListener("DOMContentLoaded", () => {
     // ----------------------------------------
 
     const planets = {
+        Sun: {
+            isStar: true,
+            color: "#f5a623",
+            description: "The star at the center of our Solar System.",
+            diameter: "1,392,700 km",
+            distance: "149.6 million km (from Earth)",
+            temperature: "5,500°C surface",
+            type: "Star",
+            moons: "8 planets"
+        },
+        Moon: {
+            color: "#a8a8a8",
+            description: "Earth's only natural satellite.",
+            diameter: "3,474 km",
+            distance: "384,400 km",
+            distanceLabel: "DISTANCE FROM EARTH",
+            temperature: "-173°C to 127°C",
+            type: "Moon of Earth",
+            moons: "0"
+        },
+        Europa: {
+            color: "#d9c9b4",
+            description: "An icy moon of Jupiter hiding a global ocean.",
+            diameter: "3,122 km",
+            distance: "671,000 km",
+            distanceLabel: "DISTANCE FROM JUPITER",
+            temperature: "-160°C",
+            type: "Moon of Jupiter",
+            moons: "0"
+        },
+        Titan: {
+            color: "#d99a3e",
+            description: "Saturn's giant moon with thick air and methane lakes.",
+            diameter: "5,150 km",
+            distance: "1.22 million km",
+            distanceLabel: "DISTANCE FROM SATURN",
+            temperature: "-179°C",
+            type: "Moon of Saturn",
+            moons: "0"
+        },
+        Io: {
+            color: "#e6c34a",
+            description: "The most volcanically active world in the Solar System.",
+            diameter: "3,643 km",
+            distance: "421,700 km",
+            distanceLabel: "DISTANCE FROM JUPITER",
+            temperature: "-130°C average",
+            type: "Moon of Jupiter",
+            moons: "0"
+        },
+        Pluto: {
+            color: "#c4a284",
+            description: "A distant dwarf planet with a heart-shaped glacier.",
+            diameter: "2,377 km",
+            distance: "5.9 billion km (average)",
+            temperature: "-230°C",
+            type: "Dwarf Planet",
+            moons: "5"
+        },
+        Ceres: {
+            color: "#8a8683",
+            description: "The largest object in the asteroid belt.",
+            diameter: "940 km",
+            distance: "413 million km",
+            temperature: "-105°C",
+            type: "Dwarf Planet",
+            moons: "0"
+        },
         Mercury: {
             color: "#99918a",
             description: "The smallest planet and closest to the Sun.",
@@ -90,6 +158,126 @@ document.addEventListener("DOMContentLoaded", () => {
     // ----------------------------------------
 
     const planetDetails = {
+        Sun: {
+            overview: "The Sun is the star at the center of our Solar System. It is a nearly perfect ball of hot plasma, made mostly of hydrogen and helium, and it holds about 99.86% of all the mass in the Solar System. Deep in its core, nuclear fusion turns hydrogen into helium and releases the energy that reaches us as light and heat. That energy powers Earth's weather, oceans, plants and almost all life. The Sun is about 4.6 billion years old and is roughly halfway through its life.",
+            dayLength: "About 25 Earth days at the equator and 35 days near the poles (it spins faster at the equator)",
+            yearLength: "About 230 million years to orbit the center of the Milky Way",
+            gravity: "274 m/s² (about 28 times Earth)",
+            mass: "1.989 × 10³⁰ kg (about 333,000 times Earth)",
+            atmosphere: "Three outer layers: the photosphere (visible surface, about 5,500°C), the chromosphere, and the corona, which is hotter than 1 million °C",
+            composition: "About 73% hydrogen, 25% helium and 2% heavier elements. The core reaches about 15 million °C",
+            facts: [
+                "Sunlight takes about 8 minutes 20 seconds to reach Earth.",
+                "More than 1.3 million Earths could fit inside the Sun.",
+                "The core fuses around 600 million tonnes of hydrogen every second.",
+                "Sunspots are cooler, darker patches caused by strong magnetic fields, and they follow an 11-year cycle.",
+                "In about 5 billion years it will swell into a red giant and then shrink into a white dwarf.",
+                "Solar flares and coronal mass ejections can disturb satellites and power grids, and they cause auroras."
+            ],
+            missions: "SOHO, Solar Dynamics Observatory, Parker Solar Probe (closest approach to the Sun), Solar Orbiter (ESA/NASA) and Aditya-L1 (ISRO, India)"
+        },
+        Moon: {
+            overview: "The Moon is Earth's only natural satellite and the brightest object in our night sky. It most likely formed about 4.5 billion years ago when a Mars-sized body hit the young Earth and the debris came together. The Moon is airless and covered in craters and dark lava plains called maria. Its gravity drives Earth's ocean tides and helps keep Earth's tilt stable.",
+            dayLength: "About 27.3 Earth days to rotate once (about 29.5 days from one sunrise to the next)",
+            yearLabel: "ORBITAL PERIOD",
+            yearLength: "27.3 Earth days around Earth",
+            gravity: "1.62 m/s² (about 16.5% of Earth)",
+            mass: "7.35 × 10²² kg (about 1.2% of Earth)",
+            atmosphere: "Almost none, only an extremely thin exosphere",
+            composition: "Rocky body with a small iron core, a mantle and a crust covered in loose dust called regolith",
+            facts: [
+                "The same side always faces Earth because the Moon is tidally locked.",
+                "Twelve astronauts walked on the Moon between 1969 and 1972 during the Apollo program.",
+                "It drifts away from Earth by about 3.8 cm every year.",
+                "Water ice has been found in permanently shadowed craters near its poles."
+            ],
+            missions: "Luna, Apollo, Lunar Reconnaissance Orbiter, Chandrayaan-1, 2 and 3 (India), Chang'e series (China), and NASA's Artemis program"
+        },
+        Europa: {
+            overview: "Europa is one of Jupiter's four large Galilean moons and one of the most promising places to look for life beyond Earth. Its surface is a shell of water ice, crossed by long reddish-brown cracks. Beneath that shell, scientists believe a deep salty ocean holds roughly twice as much water as all of Earth's oceans. Jupiter's gravity flexes Europa and keeps that ocean warm.",
+            dayLength: "About 3.55 Earth days (tidally locked to Jupiter)",
+            yearLabel: "ORBITAL PERIOD",
+            yearLength: "3.55 Earth days around Jupiter",
+            gravity: "1.31 m/s² (about 13% of Earth)",
+            mass: "4.80 × 10²² kg (about 0.8% of Earth)",
+            atmosphere: "Very thin atmosphere of oxygen",
+            composition: "Rocky interior and metallic core, a global salty water ocean, and an outer shell of water ice",
+            facts: [
+                "It has one of the smoothest surfaces in the Solar System, with very few craters.",
+                "Galileo Galilei discovered it in 1610 together with Io, Ganymede and Callisto.",
+                "Hubble observations hint at plumes of water vapour erupting from its surface.",
+                "Its ocean may be in contact with a rocky seafloor, which could supply the chemistry life needs."
+            ],
+            missions: "Galileo orbited Jupiter and flew past it. Europa Clipper (NASA, launched 2024) and JUICE (ESA, launched 2023) are on their way"
+        },
+        Titan: {
+            overview: "Titan is Saturn's largest moon and the second largest moon in the Solar System. It is bigger than the planet Mercury and the only moon with a thick atmosphere. Titan is the only other world known to have stable liquid on its surface, though its rivers, lakes and seas are made of liquid methane and ethane, not water. Under its icy crust, scientists think there is also a hidden water ocean.",
+            dayLength: "About 15.9 Earth days (tidally locked to Saturn)",
+            yearLabel: "ORBITAL PERIOD",
+            yearLength: "15.9 Earth days around Saturn",
+            gravity: "1.35 m/s² (about 14% of Earth)",
+            mass: "1.35 × 10²³ kg (about 2.3% of Earth)",
+            atmosphere: "About 95% nitrogen and 5% methane. The surface pressure is about 1.5 times Earth's",
+            composition: "Water ice and rock, with a subsurface water ocean and a surface shaped by hydrocarbons",
+            facts: [
+                "Christiaan Huygens discovered Titan in 1655.",
+                "The Huygens probe landed on Titan on 14 January 2005, the farthest landing from Earth so far.",
+                "Its largest sea, Kraken Mare, is bigger than the Caspian Sea on Earth.",
+                "Orange haze made of organic molecules hides its surface from view."
+            ],
+            missions: "Pioneer 11, Voyager 1 and 2, Cassini–Huygens. NASA's Dragonfly rotorcraft is planned to arrive in the 2030s"
+        },
+        Io: {
+            overview: "Io is the innermost large moon of Jupiter and the most volcanically active world we know. It has more than 400 active volcanoes that throw lava and sulfur gas high above the surface. The tidal pull of Jupiter, along with Europa and Ganymede, squeezes and stretches Io constantly, and that friction heats its interior. Its colourful yellow, orange and red surface comes from sulfur compounds.",
+            dayLength: "About 1.77 Earth days (tidally locked to Jupiter)",
+            yearLabel: "ORBITAL PERIOD",
+            yearLength: "1.77 Earth days around Jupiter",
+            gravity: "1.80 m/s² (about 18% of Earth)",
+            mass: "8.93 × 10²² kg (about 1.5% of Earth)",
+            atmosphere: "Very thin atmosphere, mostly sulfur dioxide",
+            composition: "Silicate rock with an iron or iron-sulfide core and a surface covered in sulfur compounds",
+            facts: [
+                "Voyager 1 found its active volcanoes in 1979, the first seen anywhere beyond Earth.",
+                "Volcanic plumes can rise hundreds of kilometres above the surface.",
+                "Its surface is only about -130°C on average, yet its lava is above 1,200°C.",
+                "Io has almost no impact craters because lava keeps covering the surface."
+            ],
+            missions: "Voyager 1 and 2, Galileo, New Horizons and Juno (close flybys in 2023–2024)"
+        },
+        Pluto: {
+            overview: "Pluto is a dwarf planet in the Kuiper Belt, a ring of icy bodies beyond Neptune. Clyde Tombaugh discovered it in 1930, and it was reclassified as a dwarf planet in 2006. In 2015 NASA's New Horizons showed a surprising world with mountains of water ice, nitrogen glaciers and a large heart-shaped plain called Tombaugh Regio. Pluto has five known moons, and its largest, Charon, is so big that the two bodies orbit a point in space between them.",
+            dayLength: "About 6.4 Earth days (it spins backwards)",
+            yearLabel: "YEAR LENGTH",
+            yearLength: "About 248 Earth years",
+            gravity: "0.62 m/s² (about 6% of Earth)",
+            mass: "1.30 × 10²² kg (about 0.2% of Earth)",
+            atmosphere: "Thin atmosphere of nitrogen, methane and carbon monoxide that partly freezes and falls as snow when Pluto moves away from the Sun",
+            composition: "Rock and water ice, with a surface of frozen nitrogen, methane and carbon monoxide",
+            facts: [
+                "The heart-shaped region, Sputnik Planitia, is a huge basin of nitrogen ice.",
+                "Its five moons are Charon, Styx, Nix, Kerberos and Hydra.",
+                "Pluto's orbit is tilted and oval, so for part of each orbit it is closer to the Sun than Neptune.",
+                "A blue haze surrounds Pluto, and its sky would look dark with a bluish glow."
+            ],
+            missions: "New Horizons (NASA) flew past on 14 July 2015 and remains the only spacecraft to have visited it"
+        },
+        Ceres: {
+            overview: "Ceres is the largest object in the main asteroid belt between Mars and Jupiter, and it is the only dwarf planet in the inner Solar System. Giuseppe Piazzi discovered it in 1801. Ceres holds about a third of the mass of the whole asteroid belt. It is a rocky, icy world with many craters, and it may have a layer of salty water below its surface.",
+            dayLength: "About 9 hours",
+            yearLabel: "YEAR LENGTH",
+            yearLength: "About 4.6 Earth years",
+            gravity: "0.28 m/s² (about 3% of Earth)",
+            mass: "9.38 × 10²⁰ kg (about 1.3% of the Moon)",
+            atmosphere: "No real atmosphere, only occasional traces of water vapour",
+            composition: "A mix of rock and water ice with clays and carbonate salts",
+            facts: [
+                "The bright spots in Occator Crater are salt deposits left by briny water.",
+                "Ahuna Mons is a mountain about 4 km tall that may be an ice volcano.",
+                "In 2015 it became the first dwarf planet visited by a spacecraft.",
+                "It was called a planet, then an asteroid, and since 2006 it has been a dwarf planet."
+            ],
+            missions: "Dawn (NASA) orbited Ceres from 2015 to 2018"
+        },
         Mercury: {
             overview: "Mercury is the smallest planet in the Solar System and the closest to the Sun, only slightly larger than Earth's Moon. It has almost no atmosphere to trap heat, so its sunlit side reaches about 430°C while the night side drops to around -180°C, one of the largest temperature swings of any planet. Its surface is covered in craters and looks very much like the Moon.",
             dayLength: "59 Earth days (rotation); 176 Earth days sunrise to sunrise",
@@ -288,6 +476,153 @@ document.addEventListener("DOMContentLoaded", () => {
                 ctx.fill();
             }
 
+        } else if (name === "Sun") {
+
+            for (let i = 0; i < 1800; i++) {
+                const x = Math.random() * 1024;
+                const y = Math.random() * 512;
+                const r = 6 + Math.random() * 26;
+                const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+                const hot = Math.random() > 0.5;
+                g.addColorStop(0, hot ? "rgba(255,245,170,0.55)" : "rgba(200,70,0,0.35)");
+                g.addColorStop(1, "rgba(0,0,0,0)");
+                ctx.fillStyle = g;
+                ctx.fillRect(x - r, y - r, r * 2, r * 2);
+            }
+
+            for (let i = 0; i < 8; i++) {
+                ctx.fillStyle = "rgba(80,25,0,0.55)";
+                ctx.beginPath();
+                ctx.ellipse(
+                    Math.random() * 1024,
+                    120 + Math.random() * 270,
+                    6 + Math.random() * 12,
+                    4 + Math.random() * 8,
+                    0, 0, Math.PI * 2
+                );
+                ctx.fill();
+            }
+
+        } else if (name === "Moon") {
+
+            ctx.fillStyle = "rgba(55,55,62,0.5)";
+            [[300, 170, 120, 70], [470, 235, 90, 60], [650, 150, 75, 45], [190, 310, 85, 50], [800, 300, 100, 55]].forEach(m => {
+                ctx.beginPath();
+                ctx.ellipse(m[0], m[1], m[2], m[3], 0.3, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            for (let i = 0; i < 280; i++) {
+                const r = 2 + Math.random() * 12;
+                ctx.fillStyle = "rgba(60,60,66,0.35)";
+                ctx.strokeStyle = "rgba(235,235,235,0.35)";
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.arc(Math.random() * 1024, Math.random() * 512, r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+            }
+
+        } else if (name === "Europa") {
+
+            for (let i = 0; i < 90; i++) {
+                ctx.strokeStyle = "rgba(150,75,50," + (0.25 + Math.random() * 0.35) + ")";
+                ctx.lineWidth = 1 + Math.random() * 3;
+                ctx.beginPath();
+                ctx.moveTo(Math.random() * 1024, Math.random() * 512);
+                ctx.bezierCurveTo(
+                    Math.random() * 1024, Math.random() * 512,
+                    Math.random() * 1024, Math.random() * 512,
+                    Math.random() * 1024, Math.random() * 512
+                );
+                ctx.stroke();
+            }
+
+            for (let i = 0; i < 25; i++) {
+                ctx.fillStyle = "rgba(130,90,70,0.18)";
+                ctx.beginPath();
+                ctx.ellipse(Math.random() * 1024, Math.random() * 512, 30 + Math.random() * 50, 12 + Math.random() * 25, Math.random(), 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+        } else if (name === "Titan") {
+
+            const haze = ctx.createLinearGradient(0, 0, 0, 512);
+            haze.addColorStop(0, "#b9792a");
+            haze.addColorStop(0.5, "#e5a44b");
+            haze.addColorStop(1, "#b9792a");
+            ctx.fillStyle = haze;
+            ctx.fillRect(0, 0, 1024, 512);
+
+            for (let i = 0; i < 40; i++) {
+                ctx.fillStyle = "rgba(120,70,20,0.14)";
+                ctx.beginPath();
+                ctx.ellipse(Math.random() * 1024, Math.random() * 512, 40 + Math.random() * 80, 10 + Math.random() * 25, 0, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+        } else if (name === "Io") {
+
+            for (let i = 0; i < 70; i++) {
+                const colors = ["rgba(255,250,200,0.35)", "rgba(230,120,30,0.3)", "rgba(255,255,255,0.25)"];
+                ctx.fillStyle = colors[Math.floor(Math.random() * colors.length)];
+                ctx.beginPath();
+                ctx.ellipse(Math.random() * 1024, Math.random() * 512, 15 + Math.random() * 60, 10 + Math.random() * 35, Math.random(), 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            for (let i = 0; i < 40; i++) {
+                const x = Math.random() * 1024;
+                const y = Math.random() * 512;
+                ctx.fillStyle = "rgba(190,60,25,0.55)";
+                ctx.beginPath();
+                ctx.arc(x, y, 6 + Math.random() * 9, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = "rgba(35,20,15,0.85)";
+                ctx.beginPath();
+                ctx.arc(x, y, 3 + Math.random() * 4, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+        } else if (name === "Pluto") {
+
+            for (let i = 0; i < 40; i++) {
+                ctx.fillStyle = "rgba(90,55,45," + (0.15 + Math.random() * 0.25) + ")";
+                ctx.beginPath();
+                ctx.ellipse(Math.random() * 1024, Math.random() * 512, 30 + Math.random() * 70, 15 + Math.random() * 35, Math.random(), 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // heart-shaped plain (Tombaugh Regio)
+            const cx = 640, cy = 250, size = 85;
+            ctx.fillStyle = "rgba(246,236,222,0.88)";
+            ctx.beginPath();
+            ctx.moveTo(cx, cy + size * 0.9);
+            ctx.bezierCurveTo(cx - size * 1.4, cy - size * 0.1, cx - size * 0.7, cy - size * 1.0, cx, cy - size * 0.35);
+            ctx.bezierCurveTo(cx + size * 0.7, cy - size * 1.0, cx + size * 1.4, cy - size * 0.1, cx, cy + size * 0.9);
+            ctx.fill();
+
+        } else if (name === "Ceres") {
+
+            for (let i = 0; i < 260; i++) {
+                const r = 2 + Math.random() * 11;
+                ctx.fillStyle = "rgba(45,43,42,0.35)";
+                ctx.strokeStyle = "rgba(210,205,200,0.25)";
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                ctx.arc(Math.random() * 1024, Math.random() * 512, r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+            }
+
+            // bright salt spots (Occator Crater)
+            ctx.fillStyle = "rgba(255,255,255,0.9)";
+            [[610, 250, 7], [622, 256, 5], [600, 262, 4]].forEach(p => {
+                ctx.beginPath();
+                ctx.arc(p[0], p[1], p[2], 0, Math.PI * 2);
+                ctx.fill();
+            });
+
         } else if (name === "Jupiter" || name === "Saturn") {
 
             const colors = name === "Jupiter"
@@ -383,12 +718,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 <div class="planet-facts">
                     <div><strong>DIAMETER</strong><span>${data.diameter}</span></div>
-                    <div><strong>DISTANCE FROM SUN</strong><span>${data.distance}</span></div>
+                    <div><strong>${data.distanceLabel || (data.isStar ? "DISTANCE FROM EARTH" : "DISTANCE FROM SUN")}</strong><span>${data.distance}</span></div>
                     <div><strong>AVG TEMPERATURE</strong><span>${data.temperature}</span></div>
                     <div><strong>PLANET TYPE</strong><span>${data.type}</span></div>
-                    <div><strong>KNOWN MOONS</strong><span>${data.moons}</span></div>
+                    <div><strong>${data.isStar ? "PLANETS ORBITING" : "KNOWN MOONS"}</strong><span>${data.moons}</span></div>
                     <div><strong>DAY LENGTH</strong><span>${extra.dayLength || "--"}</span></div>
-                    <div><strong>YEAR LENGTH</strong><span>${extra.yearLength || "--"}</span></div>
+                    <div><strong>${extra.yearLabel || "YEAR LENGTH"}</strong><span>${extra.yearLength || "--"}</span></div>
                     <div><strong>GRAVITY</strong><span>${extra.gravity || "--"}</span></div>
                     <div><strong>MASS</strong><span>${extra.mass || "--"}</span></div>
                 </div>
@@ -571,14 +906,33 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const texture = createPlanetTexture(name, data.color);
 
-        const material = new THREE.MeshStandardMaterial({
-            map: texture,
-            roughness: 0.9,
-            metalness: 0
-        });
+        const material = data.isStar
+            ? new THREE.MeshBasicMaterial({ map: texture })
+            : new THREE.MeshStandardMaterial({
+                map: texture,
+                roughness: 0.9,
+                metalness: 0
+            });
 
         planetMesh = new THREE.Mesh(geometry, material);
         scene.add(planetMesh);
+
+        // Glow around the Sun
+
+        if (data.isStar) {
+            const glow = new THREE.Mesh(
+                new THREE.SphereGeometry(1.14, 64, 64),
+                new THREE.MeshBasicMaterial({
+                    color: 0xffa726,
+                    transparent: true,
+                    opacity: 0.2,
+                    side: THREE.BackSide,
+                    blending: THREE.AdditiveBlending,
+                    depthWrite: false
+                })
+            );
+            planetMesh.add(glow);
+        }
 
         // Saturn rings
 
@@ -724,6 +1078,120 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (solarSystem) {
 
+        // ----------------------------------------
+        // REAL ORBITAL SPEEDS
+        // Each planet turns in proportion to its real orbital
+        // period (in Earth days). The slider sets how many
+        // days pass every second.
+        // ----------------------------------------
+
+        const orbitData = [
+            { selector: ".mercury-orbit", period: 87.97,   start: 20,  label: "88 days" },
+            { selector: ".venus-orbit",   period: 224.7,   start: 140, label: "225 days" },
+            { selector: ".earth-orbit",   period: 365.25,  start: 250, label: "365 days" },
+            { selector: ".mars-orbit",    period: 687,     start: 60,  label: "687 days" },
+            { selector: ".jupiter-orbit", period: 4332.6,  start: 310, label: "11.9 years" },
+            { selector: ".saturn-orbit",  period: 10759,   start: 190, label: "29.5 years" },
+            { selector: ".uranus-orbit",  period: 30687,   start: 95,  label: "84 years" },
+            { selector: ".neptune-orbit", period: 60190,   start: 340, label: "165 years" }
+        ];
+
+        const orbitLabels = {};
+
+        const orbits = orbitData.map(item => {
+            const name = item.selector.slice(1).replace("-orbit", "");
+            orbitLabels[name.charAt(0).toUpperCase() + name.slice(1)] = item.label;
+
+            return {
+                element: solarSystem.querySelector(item.selector),
+                period: item.period,
+                start: item.start
+            };
+        }).filter(item => item.element);
+
+        const speedSlider = document.getElementById("speedSlider");
+        const speedValue = document.getElementById("speedValue");
+        const orbitPause = document.getElementById("orbitPause");
+        const orbitToggle = document.getElementById("orbitToggle");
+        const orbitClock = document.getElementById("orbitClock");
+
+        let simulatedDays = 0;
+        let daysPerSecond = 30;
+        let userPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let lastFrame = performance.now();
+
+        function sliderToSpeed(value) {
+            // 0 -> 1 day/s, 100 -> about 3,162 days/s (logarithmic)
+            return Math.pow(10, (value / 100) * 3.5);
+        }
+
+        function updateSpeedLabel() {
+            const secondsPerYear = 365.25 / daysPerSecond;
+
+            if (speedValue) {
+                speedValue.textContent = secondsPerYear >= 10
+                    ? "1 Earth year = " + secondsPerYear.toFixed(0) + " s"
+                    : "1 Earth year = " + secondsPerYear.toFixed(1) + " s";
+            }
+        }
+
+        function updatePauseLabel() {
+            if (orbitPause) {
+                orbitPause.textContent = userPaused ? "▶ Play" : "⏸ Pause";
+            }
+        }
+
+        if (speedSlider) {
+            daysPerSecond = sliderToSpeed(Number(speedSlider.value));
+
+            speedSlider.addEventListener("input", () => {
+                daysPerSecond = sliderToSpeed(Number(speedSlider.value));
+                updateSpeedLabel();
+            });
+        }
+
+        if (orbitPause) {
+            orbitPause.addEventListener("click", () => {
+                userPaused = !userPaused;
+                updatePauseLabel();
+            });
+        }
+
+        if (orbitToggle) {
+            orbitToggle.addEventListener("change", () => {
+                solarSystem.classList.toggle("hide-orbits", !orbitToggle.checked);
+            });
+        }
+
+        updateSpeedLabel();
+        updatePauseLabel();
+
+        function animateOrbits(now) {
+
+            const delta = Math.min((now - lastFrame) / 1000, 0.1);
+            lastFrame = now;
+
+            const hoverPaused = solarSystem.classList.contains("paused");
+
+            if (!userPaused && !hoverPaused && !document.hidden) {
+                simulatedDays += delta * daysPerSecond;
+            }
+
+            orbits.forEach(orbit => {
+                const angle = (orbit.start + (simulatedDays / orbit.period) * 360) % 360;
+                orbit.element.style.transform = "rotate(" + angle.toFixed(3) + "deg)";
+            });
+
+            if (orbitClock) {
+                orbitClock.textContent =
+                    "Time elapsed: " + (simulatedDays / 365.25).toFixed(2) + " Earth years";
+            }
+
+            requestAnimationFrame(animateOrbits);
+        }
+
+        requestAnimationFrame(animateOrbits);
+
         const tooltip = document.createElement("div");
         tooltip.className = "planet-tooltip";
         document.body.appendChild(tooltip);
@@ -735,7 +1203,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         solarSystem.addEventListener("mouseover", event => {
 
-            const planet = event.target.closest(".planet");
+            const planet = event.target.closest("[data-planet]");
             if (!planet) return;
 
             const name = planet.dataset.planet;
@@ -743,7 +1211,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
             tooltip.innerHTML =
                 `<strong>${name}</strong>` +
-                `<span>${info ? info.type : ""} · Click to explore</span>`;
+                `<span>${info ? info.type : ""}${orbitLabels[name] ? " · Orbit: " + orbitLabels[name] : ""}</span>` +
+                `<span>Click to explore</span>`;
 
             tooltip.classList.add("visible");
             solarSystem.classList.add("paused");
@@ -758,7 +1227,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         solarSystem.addEventListener("mouseout", event => {
 
-            const planet = event.target.closest(".planet");
+            const planet = event.target.closest("[data-planet]");
             if (!planet) return;
 
             if (event.relatedTarget && planet.contains(event.relatedTarget)) return;
@@ -769,7 +1238,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         solarSystem.addEventListener("click", event => {
 
-            const planet = event.target.closest(".planet");
+            const planet = event.target.closest("[data-planet]");
             if (!planet) return;
 
             const name = planet.dataset.planet;
