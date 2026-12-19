@@ -32,6 +32,7 @@
             <a href="#explore">Explore</a>
             <a href="#planets">Planets</a>
             <a href="#moons">Moons</a>
+            <a href="#lab">Space Lab</a>
             <a href="#missions">Missions</a>
             <a href="#nasa">NASA Today</a>
         </nav>
@@ -212,6 +213,21 @@
                 <h2>THE <span>PLANETS</span></h2>
                 <p>Eight worlds. Eight extraordinary stories.</p>
             </div>
+
+            <div class="planet-toolbar">
+                <input type="search" id="planetSearch" placeholder="Search a planet, moon or keyword..." aria-label="Search planets and moons" autocomplete="off">
+
+                <div class="filter-chips" id="filterChips">
+                    <button type="button" class="chip active" data-filter="all">All</button>
+                    <button type="button" class="chip" data-filter="terrestrial">Terrestrial</button>
+                    <button type="button" class="chip" data-filter="gas giant">Gas Giant</button>
+                    <button type="button" class="chip" data-filter="ice giant">Ice Giant</button>
+                    <button type="button" class="chip" data-filter="moon">Moons</button>
+                    <button type="button" class="chip" data-filter="dwarf planet">Dwarf Planets</button>
+                </div>
+            </div>
+
+            <p class="no-results" id="noResults" hidden>No worlds match your search. Try another name or filter.</p>
 
             <div class="planet-grid" id="planetGrid">
 
@@ -400,6 +416,61 @@
                 </div>
             </div>
         </div>
+
+        <!-- Space Lab: compare, weight calculator and quiz -->
+        <section class="section lab-section" id="lab">
+
+            <div class="section-heading">
+                <span class="eyebrow">PLAY WITH THE COSMOS</span>
+                <h2>SPACE <span>LAB</span></h2>
+                <p>Compare worlds, find out what you would weigh on them and test your knowledge.</p>
+            </div>
+
+            <div class="lab-tabs" role="tablist">
+                <button type="button" class="lab-tab active" role="tab" aria-selected="true" data-tab="compare">Compare Worlds</button>
+                <button type="button" class="lab-tab" role="tab" aria-selected="false" data-tab="weight">Your Weight</button>
+                <button type="button" class="lab-tab" role="tab" aria-selected="false" data-tab="quiz">Space Quiz</button>
+            </div>
+
+            <!-- Compare -->
+            <div class="lab-panel active" id="tab-compare">
+                <div class="compare-pickers">
+                    <select id="compareA" aria-label="First world"></select>
+                    <span class="compare-vs">VS</span>
+                    <select id="compareB" aria-label="Second world"></select>
+                </div>
+
+                <div id="compareStage"></div>
+            </div>
+
+            <!-- Weight -->
+            <div class="lab-panel" id="tab-weight">
+                <div class="weight-form">
+                    <label for="weightInput">YOUR WEIGHT ON EARTH</label>
+                    <div class="weight-inputs">
+                        <input type="number" id="weightInput" min="1" max="1000" step="0.1" placeholder="e.g. 55" inputmode="decimal">
+                        <select id="weightUnit" aria-label="Weight unit">
+                            <option value="kg">kg</option>
+                            <option value="lb">lb</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="weight-results" id="weightResults"></div>
+
+                <div class="weight-actions">
+                    <button type="button" class="orbit-btn" id="weightMore" hidden>Show all worlds</button>
+                </div>
+
+                <p class="lab-note">Your mass stays the same everywhere. Only the pull of gravity changes, so this is what a scale would show.</p>
+            </div>
+
+            <!-- Quiz -->
+            <div class="lab-panel" id="tab-quiz">
+                <div class="quiz-box" id="quizBox"></div>
+            </div>
+
+        </section>
 
         <!-- Missions Section -->
         <section class="section missions-section" id="missions">
