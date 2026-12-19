@@ -1293,6 +1293,513 @@ document.addEventListener("DOMContentLoaded", () => {
         renderer.setSize(width, height);
     });
 
+    // ----------------------------------------
+    // SPACE LAB: TABS
+    // ----------------------------------------
+
+    const labTabs = document.querySelector(".lab-tabs");
+
+    if (labTabs) {
+        labTabs.addEventListener("click", event => {
+
+            const tab = event.target.closest(".lab-tab");
+            if (!tab) return;
+
+            document.querySelectorAll(".lab-tab").forEach(item => {
+                const active = item === tab;
+                item.classList.toggle("active", active);
+                item.setAttribute("aria-selected", active ? "true" : "false");
+            });
+
+            document.querySelectorAll(".lab-panel").forEach(panel => {
+                panel.classList.toggle("active", panel.id === "tab-" + tab.dataset.tab);
+            });
+        });
+    }
+
+    // Numbers used by the comparison tool and the weight calculator
+    // diameter in km, gravity in m/s², temperature in °C (average or surface)
+
+    const bodyStats = {
+        Sun:     { diameter: 1392700, gravity: 274,  temperature: 5500 },
+        Mercury: { diameter: 4879,    gravity: 3.7,  temperature: 167 },
+        Venus:   { diameter: 12104,   gravity: 8.9,  temperature: 464 },
+        Earth:   { diameter: 12742,   gravity: 9.8,  temperature: 15 },
+        Mars:    { diameter: 6779,    gravity: 3.7,  temperature: -65 },
+        Jupiter: { diameter: 139820,  gravity: 24.8, temperature: -110 },
+        Saturn:  { diameter: 116460,  gravity: 10.4, temperature: -140 },
+        Uranus:  { diameter: 50724,   gravity: 8.9,  temperature: -195 },
+        Neptune: { diameter: 49244,   gravity: 11.2, temperature: -200 },
+        Moon:    { diameter: 3474,    gravity: 1.62, temperature: -20 },
+        Europa:  { diameter: 3122,    gravity: 1.31, temperature: -160 },
+        Titan:   { diameter: 5150,    gravity: 1.35, temperature: -179 },
+        Io:      { diameter: 3643,    gravity: 1.8,  temperature: -130 },
+        Pluto:   { diameter: 2377,    gravity: 0.62, temperature: -230 },
+        Ceres:   { diameter: 940,     gravity: 0.28, temperature: -105 }
+    };
+
+    function displayName(name) {
+        return name === "Moon" ? "The Moon" : name;
+    }
+
+    function formatRatio(value) {
+        if (value >= 100) return Math.round(value).toLocaleString();
+        if (value >= 10) return value.toFixed(0);
+        if (value >= 1) return value.toFixed(1);
+        return value.toFixed(2);
+    }
+
+    // ----------------------------------------
+    // COMPARE TWO WORLDS
+    // ----------------------------------------
+
+    const compareA = document.getElementById("compareA");
+    const compareB = document.getElementById("compareB");
+    const compareStage = document.getElementById("compareStage");
+
+    if (compareA && compareB && compareStage) {
+
+        Object.keys(bodyStats).forEach(name => {
+            [compareA, compareB].forEach(select => {
+                const option = document.createElement("option");
+                option.value = name;
+                option.textContent = displayName(name);
+                select.appendChild(option);
+            });
+        });
+
+        compareA.value = "Earth";
+        compareB.value = "Jupiter";
+
+        function barRow(name, percent, valueText, color) {
+            return `
+                <div class="bar-row">
+                    <span class="bar-name">${displayName(name)}</span>
+                    <div class="bar"><i style="width:${Math.max(percent, 1.5)}%;background:${color}"></i></div>
+                    <span class="bar-value">${valueText}</span>
+                </div>`;
+        }
+
+        function renderCompare() {
+
+            const nameA = compareA.value;
+            const nameB = compareB.value;
+            const A = bodyStats[nameA];
+            const B = bodyStats[nameB];
+            const colorA = (planets[nameA] && planets[nameA].color) || "#9275ff";
+            const colorB = (planets[nameB] && planets[nameB].color) || "#45c9ff";
+
+            const biggest = Math.max(A.diameter, B.diameter);
+            const sizeOf = diameter => Math.max(8, Math.round(150 * diameter / biggest));
+
+            const maxGravity = Math.max(A.gravity, B.gravity);
+            const maxTemp = Math.max(A.temperature, B.temperature);
+
+            // temperature bars start at absolute zero (-273°C)
+            const tempPercent = t => ((t + 273) / (maxTemp + 273)) * 100;
+
+            const sentences = [];
+
+            if (nameA === nameB) {
+                sentences.push("Pick two different worlds to see how they compare.");
+            } else {
+
+                const sizeRatio = A.diameter / B.diameter;
+
+                if (sizeRatio > 0.95 && sizeRatio < 1.05) {
+                    sentences.push(`${displayName(nameA)} and ${displayName(nameB)} are about the same width.`);
+                } else if (sizeRatio > 1) {
+                    sentences.push(`${displayName(nameA)} is ${formatRatio(sizeRatio)}× wider than ${displayName(nameB)}.`);
+                } else {
+                    sentences.push(`${displayName(nameB)} is ${formatRatio(1 / sizeRatio)}× wider than ${displayName(nameA)}.`);
+                }
+
+                const gravityRatio = A.gravity / B.gravity;
+
+                if (gravityRatio > 0.95 && gravityRatio < 1.05) {
+                    sentences.push("Their surface gravity is almost the same.");
+                } else if (gravityRatio > 1) {
+                    sentences.push(`Gravity on ${displayName(nameA)} is ${formatRatio(gravityRatio)}× stronger than on ${displayName(nameB)}.`);
+                } else {
+                    sentences.push(`Gravity on ${displayName(nameB)} is ${formatRatio(1 / gravityRatio)}× stronger than on ${displayName(nameA)}.`);
+                }
+
+                const difference = A.temperature - B.temperature;
+
+                if (difference === 0) {
+                    sentences.push("They have the same average temperature.");
+                } else {
+                    sentences.push(`${displayName(nameA)} is ${Math.abs(difference).toLocaleString()}°C ${difference > 0 ? "hotter" : "colder"} than ${displayName(nameB)}.`);
+                }
+            }
+
+            compareStage.innerHTML = `
+                <div class="compare-bodies">
+                    <div class="compare-body">
+                        <div class="compare-circle" style="width:${sizeOf(A.diameter)}px;height:${sizeOf(A.diameter)}px;background:radial-gradient(circle at 35% 35%, #ffffff55, ${colorA} 45%, #0b1024)"></div>
+                        <strong>${displayName(nameA)}</strong>
+                    </div>
+                    <div class="compare-body">
+                        <div class="compare-circle" style="width:${sizeOf(B.diameter)}px;height:${sizeOf(B.diameter)}px;background:radial-gradient(circle at 35% 35%, #ffffff55, ${colorB} 45%, #0b1024)"></div>
+                        <strong>${displayName(nameB)}</strong>
+                    </div>
+                </div>
+                <p class="lab-note center">Circles are drawn to the same scale.</p>
+
+                <div class="compare-metric">
+                    <h4>SIZE (DIAMETER)</h4>
+                    ${barRow(nameA, (A.diameter / biggest) * 100, A.diameter.toLocaleString() + " km", colorA)}
+                    ${barRow(nameB, (B.diameter / biggest) * 100, B.diameter.toLocaleString() + " km", colorB)}
+                </div>
+
+                <div class="compare-metric">
+                    <h4>SURFACE GRAVITY</h4>
+                    ${barRow(nameA, (A.gravity / maxGravity) * 100, A.gravity + " m/s² (" + formatRatio(A.gravity / 9.8) + "× Earth)", colorA)}
+                    ${barRow(nameB, (B.gravity / maxGravity) * 100, B.gravity + " m/s² (" + formatRatio(B.gravity / 9.8) + "× Earth)", colorB)}
+                </div>
+
+                <div class="compare-metric">
+                    <h4>AVERAGE TEMPERATURE</h4>
+                    ${barRow(nameA, tempPercent(A.temperature), A.temperature.toLocaleString() + "°C", colorA)}
+                    ${barRow(nameB, tempPercent(B.temperature), B.temperature.toLocaleString() + "°C", colorB)}
+                    <p class="lab-note">Bars are measured from absolute zero (-273°C). The Sun's value is its surface.</p>
+                </div>
+
+                <ul class="compare-summary">
+                    ${sentences.map(text => `<li>${text}</li>`).join("")}
+                </ul>
+            `;
+        }
+
+        compareA.addEventListener("change", renderCompare);
+        compareB.addEventListener("change", renderCompare);
+        renderCompare();
+    }
+
+    // ----------------------------------------
+    // YOUR WEIGHT ON OTHER WORLDS
+    // ----------------------------------------
+
+    const weightInput = document.getElementById("weightInput");
+    const weightUnit = document.getElementById("weightUnit");
+    const weightResults = document.getElementById("weightResults");
+    const weightMore = document.getElementById("weightMore");
+
+    if (weightInput && weightUnit && weightResults) {
+
+        const featuredWorlds = ["Moon", "Mars", "Jupiter"];
+        const otherWorlds = ["Mercury", "Venus", "Saturn", "Uranus", "Neptune", "Pluto", "Sun"];
+        let showAllWorlds = false;
+
+        function weightCard(name, earthWeight, unit, featured) {
+
+            const ratio = bodyStats[name].gravity / bodyStats.Earth.gravity;
+            const value = earthWeight * ratio;
+            const color = (planets[name] && planets[name].color) || "#9275ff";
+
+            const compare = ratio < 1
+                ? Math.round(ratio * 100) + "% of your Earth weight"
+                : formatRatio(ratio) + "× your Earth weight";
+
+            return `
+                <div class="weight-card${featured ? " featured" : ""}">
+                    <span class="weight-dot" style="background:${color}"></span>
+                    <span class="weight-name">${displayName(name)}</span>
+                    <strong>${value.toLocaleString(undefined, { maximumFractionDigits: 1 })} ${unit}</strong>
+                    <span class="weight-compare">${compare}</span>
+                </div>`;
+        }
+
+        function renderWeight() {
+
+            const amount = parseFloat(weightInput.value);
+            const unit = weightUnit.value;
+
+            if (!amount || amount <= 0 || amount > 1000) {
+                weightResults.innerHTML = `<p class="weight-empty">${
+                    weightInput.value ? "Please enter a weight between 1 and 1000." : "Enter your weight to see it on other worlds."
+                }</p>`;
+                if (weightMore) weightMore.hidden = true;
+                return;
+            }
+
+            const names = showAllWorlds ? featuredWorlds.concat(otherWorlds) : featuredWorlds;
+
+            weightResults.innerHTML = names
+                .map(name => weightCard(name, amount, unit, featuredWorlds.includes(name)))
+                .join("");
+
+            if (weightMore) {
+                weightMore.hidden = false;
+                weightMore.textContent = showAllWorlds ? "Show fewer worlds" : "Show all worlds";
+            }
+        }
+
+        weightInput.addEventListener("input", renderWeight);
+        weightUnit.addEventListener("change", renderWeight);
+
+        if (weightMore) {
+            weightMore.addEventListener("click", () => {
+                showAllWorlds = !showAllWorlds;
+                renderWeight();
+            });
+        }
+
+        renderWeight();
+    }
+
+    // ----------------------------------------
+    // SPACE QUIZ
+    // The first option of each question is the correct one;
+    // options are shuffled every time the question is shown.
+    // ----------------------------------------
+
+    const quizBox = document.getElementById("quizBox");
+
+    if (quizBox) {
+
+        const quizBank = [
+            { q: "Which planet is closest to the Sun?", options: ["Mercury", "Venus", "Earth", "Mars"], why: "Mercury orbits the Sun at an average of about 58 million km." },
+            { q: "Which planet is known as the Red Planet?", options: ["Mars", "Jupiter", "Mercury", "Venus"], why: "Iron oxide, or rust, in the dust and rocks gives Mars its red colour." },
+            { q: "Which is the largest planet in the Solar System?", options: ["Jupiter", "Saturn", "Neptune", "Earth"], why: "More than 1,300 Earths could fit inside Jupiter." },
+            { q: "Which planet is the hottest, even though Mercury is closer to the Sun?", options: ["Venus", "Mercury", "Mars", "Jupiter"], why: "Venus has a thick carbon dioxide atmosphere that traps heat, so its surface is about 465°C." },
+            { q: "Which planet spins on its side, tilted about 98 degrees?", options: ["Uranus", "Neptune", "Saturn", "Mars"], why: "Uranus is tilted so far that its poles take turns facing the Sun during its 84-year orbit." },
+            { q: "Which moon has more than 400 active volcanoes?", options: ["Io", "Europa", "Titan", "The Moon"], why: "Jupiter's tidal pull heats Io's interior and powers its volcanoes." },
+            { q: "Which moon of Saturn has a thick atmosphere and lakes of liquid methane?", options: ["Titan", "Europa", "Io", "The Moon"], why: "Titan is the only moon with a dense atmosphere, and its lakes are made of methane and ethane." },
+            { q: "Which spacecraft flew past Pluto in 2015?", options: ["New Horizons", "Voyager 2", "Cassini", "Dawn"], why: "New Horizons passed Pluto on 14 July 2015 and is still the only spacecraft to have visited it." },
+            { q: "Which dwarf planet is the largest object in the asteroid belt?", options: ["Ceres", "Pluto", "Eris", "Haumea"], why: "Ceres lies between Mars and Jupiter and was visited by the Dawn spacecraft." },
+            { q: "About how long does sunlight take to reach Earth?", options: ["About 8 minutes", "About 8 seconds", "About 8 hours", "About 1 day"], why: "Light travels 150 million km in roughly 8 minutes and 20 seconds." }
+        ];
+
+        const QUESTIONS_PER_ROUND = 8;
+        const BEST_KEY = "orbitQuizBest";
+
+        let round = [];
+        let position = 0;
+        let score = 0;
+        let answered = false;
+        let currentOptions = [];
+
+        function shuffle(list) {
+            const copy = list.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function readBest() {
+            try {
+                const value = localStorage.getItem(BEST_KEY);
+                return value === null ? null : Number(value);
+            } catch (error) {
+                return null;
+            }
+        }
+
+        function saveBest(value) {
+            try {
+                localStorage.setItem(BEST_KEY, String(value));
+            } catch (error) {
+                // storage can be blocked, the quiz still works
+            }
+        }
+
+        function showStart() {
+
+            const best = readBest();
+
+            quizBox.innerHTML = `
+                <div class="quiz-start">
+                    <h3>Ready for a quick quiz?</h3>
+                    <p>${QUESTIONS_PER_ROUND} questions about planets, moons and space. Questions and answers are shuffled every time.</p>
+                    ${best !== null ? `<p class="quiz-best">Your best score: ${best} / ${QUESTIONS_PER_ROUND}</p>` : ""}
+                    <button type="button" class="quiz-btn" data-quiz="start">Start Quiz</button>
+                </div>`;
+        }
+
+        function showQuestion() {
+
+            const item = round[position];
+            answered = false;
+            currentOptions = shuffle(item.options);
+
+            quizBox.innerHTML = `
+                <div class="quiz-progress">
+                    <span>Question ${position + 1} of ${round.length}</span>
+                    <span>Score: ${score}</span>
+                </div>
+                <div class="quiz-bar"><i style="width:${(position / round.length) * 100}%"></i></div>
+                <h3 class="quiz-question">${item.q}</h3>
+                <div class="quiz-options">
+                    ${currentOptions.map((option, index) =>
+                        `<button type="button" class="quiz-option" data-index="${index}">${option}</button>`
+                    ).join("")}
+                </div>
+                <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>`;
+        }
+
+        function chooseAnswer(button) {
+
+            if (answered) return;
+            answered = true;
+
+            const item = round[position];
+            const chosen = currentOptions[Number(button.dataset.index)];
+            const correct = item.options[0];
+            const isRight = chosen === correct;
+
+            if (isRight) score++;
+
+            quizBox.querySelectorAll(".quiz-option").forEach(optionButton => {
+                const text = currentOptions[Number(optionButton.dataset.index)];
+                optionButton.disabled = true;
+                if (text === correct) optionButton.classList.add("correct");
+                else if (optionButton === button) optionButton.classList.add("wrong");
+            });
+
+            const last = position === round.length - 1;
+
+            document.getElementById("quizFeedback").innerHTML = `
+                <p><strong>${isRight ? "Correct!" : "Not quite."}</strong> ${isRight ? "" : "The answer is " + correct + ". "}${item.why}</p>
+                <button type="button" class="quiz-btn" data-quiz="next">${last ? "See my score" : "Next question"}</button>`;
+        }
+
+        function showResult() {
+
+            const best = readBest();
+            const isNewBest = best === null || score > best;
+            if (isNewBest) saveBest(score);
+
+            const percent = score / round.length;
+            let title = "Houston, we have a problem!";
+            let message = "Every astronaut starts somewhere. Explore the planets above and try again.";
+
+            if (percent === 1) {
+                title = "Perfect score! Mission commander!";
+                message = "You answered every question correctly.";
+            } else if (percent >= 0.75) {
+                title = "Great work, astronaut!";
+                message = "You know your way around the Solar System.";
+            } else if (percent >= 0.5) {
+                title = "Good flight, cadet!";
+                message = "A bit more exploring and you will ace it.";
+            }
+
+            quizBox.innerHTML = `
+                <div class="quiz-start">
+                    <div class="quiz-score">${score}<span> / ${round.length}</span></div>
+                    <h3>${title}</h3>
+                    <p>${message}</p>
+                    ${isNewBest ? '<p class="quiz-best">New best score!</p>' : `<p class="quiz-best">Your best score: ${best} / ${QUESTIONS_PER_ROUND}</p>`}
+                    <button type="button" class="quiz-btn" data-quiz="start">Play Again</button>
+                </div>`;
+        }
+
+        quizBox.addEventListener("click", event => {
+
+            const optionButton = event.target.closest(".quiz-option");
+
+            if (optionButton) {
+                chooseAnswer(optionButton);
+                return;
+            }
+
+            const action = event.target.closest("[data-quiz]");
+            if (!action) return;
+
+            if (action.dataset.quiz === "start") {
+                round = shuffle(quizBank).slice(0, QUESTIONS_PER_ROUND);
+                position = 0;
+                score = 0;
+                showQuestion();
+            } else if (action.dataset.quiz === "next") {
+                position++;
+                if (position < round.length) showQuestion();
+                else showResult();
+            }
+        });
+
+        showStart();
+    }
+
+    // ----------------------------------------
+    // SEARCH AND FILTER (planets, moons, dwarf planets)
+    // ----------------------------------------
+
+    const planetSearch = document.getElementById("planetSearch");
+    const filterChips = document.getElementById("filterChips");
+    const noResults = document.getElementById("noResults");
+
+    if (planetSearch && filterChips) {
+
+        let activeFilter = "all";
+
+        function categoryOf(name) {
+            const type = ((planets[name] && planets[name].type) || "").toLowerCase();
+
+            if (type.startsWith("moon")) return "moon";
+            return type;
+        }
+
+        function applyFilters() {
+
+            const term = planetSearch.value.trim().toLowerCase();
+            let totalVisible = 0;
+
+            document.querySelectorAll(".planet-card").forEach(card => {
+
+                const name = card.dataset.name || "";
+                const info = planets[name] || {};
+
+                const matchesText = !term
+                    || name.toLowerCase().includes(term)
+                    || displayName(name).toLowerCase().includes(term)
+                    || (info.type || "").toLowerCase().includes(term)
+                    || card.textContent.toLowerCase().includes(term);
+
+                const matchesFilter = activeFilter === "all" || categoryOf(name) === activeFilter;
+                const show = matchesText && matchesFilter;
+
+                card.classList.toggle("is-hidden", !show);
+                if (show) totalVisible++;
+            });
+
+            ["planetGrid", "bodyGrid"].forEach(id => {
+                const grid = document.getElementById(id);
+                if (!grid) return;
+
+                const visible = grid.querySelectorAll(".planet-card:not(.is-hidden)").length;
+
+                if (id === "planetGrid") {
+                    grid.hidden = visible === 0;
+                } else {
+                    const section = document.getElementById("moons");
+                    if (section) section.hidden = visible === 0;
+                }
+            });
+
+            if (noResults) noResults.hidden = totalVisible !== 0;
+        }
+
+        planetSearch.addEventListener("input", applyFilters);
+
+        filterChips.addEventListener("click", event => {
+
+            const chip = event.target.closest(".chip");
+            if (!chip) return;
+
+            activeFilter = chip.dataset.filter;
+
+            filterChips.querySelectorAll(".chip").forEach(item => {
+                item.classList.toggle("active", item === chip);
+            });
+
+            applyFilters();
+        });
+    }
+
     console.log("ORBIT Planet Explorer Ready!");
 
     // ----------------------------------------
