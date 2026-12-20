@@ -1987,3 +1987,123 @@ button {
         min-height: 170px;
     }
 }
+
+
+/* ZOOM TRANSITION FOR THE PLANET VIEWER */
+
+.planet-3d-modal.active {
+    animation: planetZoomIn .8s cubic-bezier(.22, 1, .36, 1);
+}
+
+.planet-3d-modal.active.closing {
+    animation: planetZoomOut .45s cubic-bezier(.55, 0, .8, .4) forwards;
+    pointer-events: none;
+}
+
+.planet-3d-modal.active #planet3DInfo {
+    animation: planetInfoIn .8s .35s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.planet-3d-modal.active #closePlanet3D {
+    animation: planetInfoIn .6s .6s ease both;
+}
+
+@keyframes planetZoomIn {
+    from {
+        clip-path: circle(0% at var(--zoom-x, 50%) var(--zoom-y, 50%));
+        opacity: .4;
+    }
+    to {
+        clip-path: circle(150% at var(--zoom-x, 50%) var(--zoom-y, 50%));
+        opacity: 1;
+    }
+}
+
+@keyframes planetZoomOut {
+    from {
+        clip-path: circle(150% at var(--zoom-x, 50%) var(--zoom-y, 50%));
+        opacity: 1;
+    }
+    to {
+        clip-path: circle(0% at var(--zoom-x, 50%) var(--zoom-y, 50%));
+        opacity: .3;
+    }
+}
+
+@keyframes planetInfoIn {
+    from {
+        opacity: 0;
+        transform: translateX(36px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .planet-3d-modal.active,
+    .planet-3d-modal.active #planet3DInfo,
+    .planet-3d-modal.active #closePlanet3D {
+        animation: none !important;
+    }
+}
+
+/* AMBIENT SOUND BUTTON */
+
+.sound-control {
+    position: fixed;
+    left: 22px;
+    bottom: 22px;
+    z-index: 10001;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 6px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: rgba(8, 10, 24, 0.85);
+    backdrop-filter: blur(8px);
+}
+
+#soundToggle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.06);
+    font-size: 18px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+#soundToggle:hover {
+    background: rgba(146, 117, 255, 0.3);
+}
+
+#soundToggle.on {
+    background: rgba(146, 117, 255, 0.35);
+    box-shadow: 0 0 16px rgba(146, 117, 255, 0.5);
+}
+
+#soundVolume {
+    width: 0;
+    opacity: 0;
+    margin: 0;
+    accent-color: #9275ff;
+    cursor: pointer;
+    transition: width .3s, opacity .3s, margin .3s;
+}
+
+.sound-control:hover #soundVolume,
+.sound-control:focus-within #soundVolume {
+    width: 90px;
+    opacity: 1;
+    margin: 0 10px 0 12px;
+}
+
+@media (max-width: 700px) {
+    #soundVolume {
+        display: none;
+    }
+}
