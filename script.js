@@ -801,6 +801,8 @@ document.addEventListener("DOMContentLoaded", () => {
         if (renderer) {
             renderer.dispose();
 
+            if (renderer.forceContextLoss) renderer.forceContextLoss();
+
             if (renderer.domElement.parentNode) {
                 renderer.domElement.parentNode.removeChild(renderer.domElement);
             }
@@ -835,6 +837,131 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // ----------------------------------------
+    // REAL TEXTURES
+    // Planets listed here use a photo texture from the assets folder.
+    // Every other world keeps its generated surface. To add more,
+    // put the image in assets/textures/ and add a line below.
+    // ----------------------------------------
+
+    const REAL_TEXTURES = {
+        Earth: "assets/textures/earth_atmos_2048.jpg",
+        Moon: "assets/textures/moon_1024.jpg"
+        // Mars: "assets/textures/mars.jpg",
+        // Jupiter: "assets/textures/jupiter.jpg",
+        // Saturn: "assets/textures/saturn.jpg",
+    };
+
+    const CLOUD_TEXTURE = "assets/textures/earth_clouds_1024.png";
+    const textureCache = {};
+
+    function preloadTextures() {
+
+        if (!window.THREE || !THREE.TextureLoader) return;
+
+        const loader = new THREE.TextureLoader();
+
+        Object.keys(REAL_TEXTURES).forEach(name => {
+            loader.load(REAL_TEXTURES[name], texture => {
+                textureCache[name] = texture;
+            }, undefined, () => {});
+        });
+
+        loader.load(CLOUD_TEXTURE, texture => {
+            textureCache.clouds = texture;
+        }, undefined, () => {});
+    }
+
+    if (document.readyState === "complete") {
+        preloadTextures();
+    } else {
+        window.addEventListener("load", preloadTextures);
+    }
+
+    function addEarthClouds(mesh) {
+
+        function build(texture) {
+
+            if (planetMesh !== mesh || mesh.userData.clouds) return;
+
+            const clouds = new THREE.Mesh(
+                new THREE.SphereGeometry(1.012, 96, 96),
+                new THREE.MeshStandardMaterial({
+                    map: texture,
+                    transparent: true,
+                    depthWrite: false,
+                    roughness: 1
+                })
+            );
+
+            mesh.add(clouds);
+            mesh.userData.clouds = clouds;
+        }
+
+        if (textureCache.clouds) {
+            build(textureCache.clouds);
+            return;
+        }
+
+        new THREE.TextureLoader().load(CLOUD_TEXTURE, texture => {
+            textureCache.clouds = texture;
+            build(texture);
+        }, undefined, () => {});
+    }
+
+    function applyRealTexture(name, mesh, material) {
+
+        function apply(texture) {
+
+            if (planetMesh !== mesh) return;
+
+            if (material.map && material.map !== texture) {
+                material.map.dispose();
+            }
+
+            material.map = texture;
+            material.needsUpdate = true;
+
+            if (name === "Earth") addEarthClouds(mesh);
+        }
+
+        if (textureCache[name]) {
+            apply(textureCache[name]);
+            return;
+        }
+
+        const file = REAL_TEXTURES[name];
+        if (!file || !THREE.TextureLoader) return;
+
+        new THREE.TextureLoader().load(file, texture => {
+            textureCache[name] = texture;
+            apply(texture);
+        }, undefined, () => {
+            console.warn("Texture not found, using the generated surface instead:", file);
+        });
+    }
+
+    // ----------------------------------------
+    // ZOOM TRANSITION
+    // The viewer opens as a circle growing from the place that was
+    // clicked, then the camera flies in towards the planet.
+    // ----------------------------------------
+
+    const prefersReducedMotion = !!(window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+    const INTRO_FROM = 9;
+    const INTRO_TO = 3.8;
+    const INTRO_MS = 1300;
+
+    let lastClick = { x: 0, y: 0, time: 0 };
+    let closeTimer = null;
+    let introStart = 0;
+
+    document.addEventListener("click", event => {
+        lastClick = { x: event.clientX, y: event.clientY, time: performance.now() };
+    }, true);
+
+    // ----------------------------------------
     // OPEN 3D PLANET
     // ----------------------------------------
 
@@ -860,8 +987,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
         stopViewer();
 
+        if (closeTimer) {
+            clearTimeout(closeTimer);
+            closeTimer = null;
+        }
+
+        modal.classList.remove("closing");
+
+        const recentClick = performance.now() - lastClick.time < 800 && (lastClick.x || lastClick.y);
+        const originX = recentClick ? lastClick.x : window.innerWidth / 2;
+        const originY = recentClick ? lastClick.y : window.innerHeight / 2;
+
+        modal.style.setProperty("--zoom-x", originX + "px");
+        modal.style.setProperty("--zoom-y", originY + "px");
+
         currentPlanet = name;
         modal.classList.add("active");
+
+        if (typeof orbitSound !== "undefined") orbitSound.whoosh();
 
         showPlanetInfo(name);
         viewer.innerHTML = "";
@@ -878,7 +1021,8 @@ document.addEventListener("DOMContentLoaded", () => {
             100
         );
 
-        camera.position.z = 3.8;
+        camera.position.z = prefersReducedMotion ? INTRO_TO : INTRO_FROM;
+        introStart = prefersReducedMotion ? 0 : performance.now();
 
         try {
 
@@ -916,6 +1060,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
         planetMesh = new THREE.Mesh(geometry, material);
         scene.add(planetMesh);
+
+        // Real photo texture (if one is available for this world)
+
+        applyRealTexture(name, planetMesh, material);
+
+        // Blue atmosphere glow for Earth
+
+        if (name === "Earth") {
+            planetMesh.add(new THREE.Mesh(
+                new THREE.SphereGeometry(1.07, 64, 64),
+                new THREE.MeshBasicMaterial({
+                    color: 0x4aa3ff,
+                    transparent: true,
+                    opacity: 0.18,
+                    side: THREE.BackSide,
+                    blending: THREE.AdditiveBlending,
+                    depthWrite: false
+                })
+            ));
+        }
 
         // Glow around the Sun
 
@@ -1017,6 +1181,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             event.preventDefault();
 
+            introStart = 0;
             camera.position.z += event.deltaY * 0.003;
 
             camera.position.z = Math.max(
@@ -1034,8 +1199,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
             animationId = requestAnimationFrame(animate);
 
+            if (introStart) {
+                const progress = Math.min((performance.now() - introStart) / INTRO_MS, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+
+                camera.position.z = INTRO_FROM + (INTRO_TO - INTRO_FROM) * eased;
+
+                if (progress >= 1) introStart = 0;
+            }
+
             if (planetMesh && !isDragging) {
                 planetMesh.rotation.y += 0.0025;
+
+                if (planetMesh.userData.clouds) {
+                    planetMesh.userData.clouds.rotation.y += 0.0008;
+                }
             }
 
             renderer.render(scene, camera);
@@ -1255,13 +1433,34 @@ document.addEventListener("DOMContentLoaded", () => {
     // CLOSE VIEWER
     // ----------------------------------------
 
-    function closePlanetViewer() {
+    function finishClose() {
 
         if (modal) {
-            modal.classList.remove("active");
+            modal.classList.remove("active", "closing");
         }
 
+        closeTimer = null;
         stopViewer();
+    }
+
+    function closePlanetViewer() {
+
+        if (!modal) return;
+
+        if (!modal.classList.contains("active")) {
+            stopViewer();
+            return;
+        }
+
+        if (modal.classList.contains("closing")) return;
+
+        if (prefersReducedMotion) {
+            finishClose();
+            return;
+        }
+
+        modal.classList.add("closing");
+        closeTimer = setTimeout(finishClose, 480);
     }
 
     if (closeButton) {
@@ -1798,6 +1997,347 @@ document.addEventListener("DOMContentLoaded", () => {
 
             applyFilters();
         });
+    }
+
+    // ----------------------------------------
+    // AMBIENT SPACE SOUND
+    // Generated live with the Web Audio API (no audio files needed).
+    // It is off by default and starts only when the visitor turns it on.
+    // ----------------------------------------
+
+    const orbitSound = (function () {
+
+        let ctx = null;
+        let master = null;
+        let noiseBuffer = null;
+        let echoInput = null;
+        let enabled = false;
+        let shimmerTimer = null;
+        let volume = 0.4;
+
+        function createNoiseBuffer() {
+            const length = ctx.sampleRate * 3;
+            const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+            let last = 0;
+
+            for (let i = 0; i < length; i++) {
+                last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02;
+                data[i] = last * 3.5;
+            }
+
+            return buffer;
+        }
+
+        function build() {
+
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return false;
+
+            ctx = new AudioContextClass();
+
+            master = ctx.createGain();
+            master.gain.value = 0;
+            master.connect(ctx.destination);
+
+            // echo (gives the sound a feeling of space)
+            echoInput = ctx.createGain();
+            const delay = ctx.createDelay(2);
+            delay.delayTime.value = 0.55;
+            const feedback = ctx.createGain();
+            feedback.gain.value = 0.5;
+            const damp = ctx.createBiquadFilter();
+            damp.type = "lowpass";
+            damp.frequency.value = 1800;
+
+            echoInput.connect(delay);
+            delay.connect(damp);
+            damp.connect(feedback);
+            feedback.connect(delay);
+            damp.connect(master);
+
+            // deep drone
+            const droneFilter = ctx.createBiquadFilter();
+            droneFilter.type = "lowpass";
+            droneFilter.frequency.value = 380;
+
+            const droneGain = ctx.createGain();
+            droneGain.gain.value = 0.22;
+            droneFilter.connect(droneGain);
+            droneGain.connect(master);
+
+            [55, 82.41, 110].forEach((frequency, index) => {
+                const osc = ctx.createOscillator();
+                osc.type = "sine";
+                osc.frequency.value = frequency;
+                osc.detune.value = (index - 1) * 4;
+                osc.connect(droneFilter);
+                osc.start();
+            });
+
+            const filterLfo = ctx.createOscillator();
+            const filterLfoGain = ctx.createGain();
+            filterLfo.frequency.value = 0.06;
+            filterLfoGain.gain.value = 120;
+            filterLfo.connect(filterLfoGain);
+            filterLfoGain.connect(droneFilter.frequency);
+            filterLfo.start();
+
+            // slow pad chord
+            [220, 261.63, 329.63, 493.88].forEach((frequency, index) => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                const tremolo = ctx.createOscillator();
+                const tremoloGain = ctx.createGain();
+
+                osc.type = "sine";
+                osc.frequency.value = frequency;
+                gain.gain.value = 0.035;
+
+                tremolo.frequency.value = 0.05 + index * 0.017;
+                tremoloGain.gain.value = 0.02;
+                tremolo.connect(tremoloGain);
+                tremoloGain.connect(gain.gain);
+
+                osc.connect(gain);
+                gain.connect(master);
+                gain.connect(echoInput);
+
+                osc.start();
+                tremolo.start();
+            });
+
+            // soft "air" noise
+            noiseBuffer = createNoiseBuffer();
+
+            const air = ctx.createBufferSource();
+            air.buffer = noiseBuffer;
+            air.loop = true;
+
+            const airFilter = ctx.createBiquadFilter();
+            airFilter.type = "lowpass";
+            airFilter.frequency.value = 220;
+
+            const airGain = ctx.createGain();
+            airGain.gain.value = 0.05;
+
+            air.connect(airFilter);
+            airFilter.connect(airGain);
+            airGain.connect(master);
+            air.start();
+
+            return true;
+        }
+
+        function shimmer() {
+
+            if (!enabled || !ctx) return;
+
+            const notes = [440, 523.25, 587.33, 659.25, 783.99, 880, 1046.5];
+            const frequency = notes[Math.floor(Math.random() * notes.length)];
+            const now = ctx.currentTime;
+
+            const osc = ctx.createOscillator();
+            const envelope = ctx.createGain();
+
+            osc.type = "sine";
+            osc.frequency.value = frequency;
+
+            envelope.gain.setValueAtTime(0.0001, now);
+            envelope.gain.linearRampToValueAtTime(0.05, now + 1.2);
+            envelope.gain.exponentialRampToValueAtTime(0.0001, now + 5.5);
+
+            osc.connect(envelope);
+            envelope.connect(master);
+            envelope.connect(echoInput);
+
+            osc.start(now);
+            osc.stop(now + 6);
+
+            shimmerTimer = setTimeout(shimmer, 5000 + Math.random() * 7000);
+        }
+
+        async function enable() {
+
+            if (!ctx && !build()) return false;
+
+            try {
+                if (ctx.state === "suspended") await ctx.resume();
+            } catch (error) {
+                return false;
+            }
+
+            enabled = true;
+            master.gain.cancelScheduledValues(ctx.currentTime);
+            master.gain.setTargetAtTime(volume, ctx.currentTime, 0.8);
+
+            if (!shimmerTimer) shimmerTimer = setTimeout(shimmer, 1500);
+
+            return true;
+        }
+
+        function disable() {
+
+            enabled = false;
+
+            if (shimmerTimer) {
+                clearTimeout(shimmerTimer);
+                shimmerTimer = null;
+            }
+
+            if (!ctx) return;
+
+            master.gain.cancelScheduledValues(ctx.currentTime);
+            master.gain.setTargetAtTime(0, ctx.currentTime, 0.25);
+
+            setTimeout(() => {
+                if (!enabled && ctx && ctx.state === "running") ctx.suspend();
+            }, 1200);
+        }
+
+        function setVolume(value) {
+
+            volume = value;
+
+            if (enabled && ctx) {
+                master.gain.setTargetAtTime(volume, ctx.currentTime, 0.1);
+            }
+        }
+
+        function whoosh() {
+
+            if (!enabled || !ctx || !noiseBuffer) return;
+
+            const now = ctx.currentTime;
+
+            const source = ctx.createBufferSource();
+            source.buffer = noiseBuffer;
+
+            const filter = ctx.createBiquadFilter();
+            filter.type = "bandpass";
+            filter.Q.value = 1.2;
+            filter.frequency.setValueAtTime(200, now);
+            filter.frequency.exponentialRampToValueAtTime(1800, now + 0.5);
+            filter.frequency.exponentialRampToValueAtTime(400, now + 1.1);
+
+            const gain = ctx.createGain();
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(0.5, now + 0.4);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.2);
+
+            source.connect(filter);
+            filter.connect(gain);
+            gain.connect(master);
+
+            source.start(now);
+            source.stop(now + 1.3);
+        }
+
+        function pause() {
+            if (enabled && ctx && ctx.state === "running") ctx.suspend();
+        }
+
+        function resume() {
+            if (enabled && ctx && ctx.state === "suspended") ctx.resume();
+        }
+
+        return {
+            enable,
+            disable,
+            setVolume,
+            whoosh,
+            pause,
+            resume,
+            isOn: () => enabled
+        };
+
+    })();
+
+    const soundToggle = document.getElementById("soundToggle");
+    const soundVolume = document.getElementById("soundVolume");
+
+    if (soundToggle) {
+
+        function readPref(key) {
+            try {
+                return localStorage.getItem(key);
+            } catch (error) {
+                return null;
+            }
+        }
+
+        function savePref(key, value) {
+            try {
+                localStorage.setItem(key, value);
+            } catch (error) {
+                // storage can be blocked, sound still works
+            }
+        }
+
+        function updateSoundButton() {
+            const on = orbitSound.isOn();
+            soundToggle.textContent = on ? "🔊" : "🔇";
+            soundToggle.classList.toggle("on", on);
+            soundToggle.setAttribute("aria-pressed", on ? "true" : "false");
+            soundToggle.setAttribute("aria-label", on ? "Mute ambient sound" : "Turn ambient sound on");
+        }
+
+        async function toggleSound() {
+
+            if (orbitSound.isOn()) {
+                orbitSound.disable();
+                savePref("orbitSound", "off");
+            } else {
+                const started = await orbitSound.enable();
+                savePref("orbitSound", started ? "on" : "off");
+            }
+
+            updateSoundButton();
+        }
+
+        const savedVolume = parseInt(readPref("orbitVolume"), 10);
+
+        if (soundVolume) {
+            if (!isNaN(savedVolume)) soundVolume.value = savedVolume;
+
+            orbitSound.setVolume(Number(soundVolume.value) / 100);
+
+            soundVolume.addEventListener("input", () => {
+                orbitSound.setVolume(Number(soundVolume.value) / 100);
+                savePref("orbitVolume", soundVolume.value);
+            });
+        }
+
+        soundToggle.addEventListener("click", toggleSound);
+
+        document.addEventListener("keydown", event => {
+
+            const typing = event.target.closest && event.target.closest("input, select, textarea");
+
+            if (event.key.toLowerCase() === "m" && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) {
+                toggleSound();
+            }
+        });
+
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden) orbitSound.pause();
+            else orbitSound.resume();
+        });
+
+        // browsers only allow sound after a click, so if the visitor left it on
+        // last time, it starts again on their first click anywhere on the page
+        if (readPref("orbitSound") === "on") {
+            document.addEventListener("pointerdown", async event => {
+
+                if (event.target.closest("#soundControl") || orbitSound.isOn()) return;
+
+                await orbitSound.enable();
+                updateSoundButton();
+
+            }, { once: true });
+        }
+
+        updateSoundButton();
     }
 
     console.log("ORBIT Planet Explorer Ready!");
