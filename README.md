@@ -78,6 +78,41 @@ python3 -m http.server 8000
 - **Add a mission:** copy an `<article class="mission-card">` block inside the `.mission-grid` in `index.html` and change its text.
 - **Tune orbit speeds and sizes:** adjust the `*-orbit` rules in `style.css` (`width`, `height` and `animation-duration`).
 
+
+# Planet textures
+
+The 3D viewer shows a photo texture for any world listed in `REAL_TEXTURES`
+(near the top of the 3D viewer section in `script.js`). Worlds without a
+texture keep the generated surface.
+
+## Included
+
+| File | Used for |
+| --- | --- |
+| `earth_atmos_2048.jpg` | Earth |
+| `earth_clouds_1024.png` | Earth cloud layer |
+| `moon_1024.jpg` | The Moon |
+
+These three files come from the `examples/textures/planets` folder of the
+three.js repository (https://github.com/mrdoob/three.js), which is MIT licensed.
+Check that repository if you need the exact terms for the images.
+
+## Adding more
+
+1. Get an equirectangular (2:1) map, for example 2048 x 1024 pixels.
+2. Save it here, for example `mars.jpg`.
+3. In `script.js`, add or uncomment the matching line in `REAL_TEXTURES`:
+   `Mars: "assets/textures/mars.jpg",`
+
+Free sources to check (read each site's licence and credit it if required):
+
+- Solar System Scope textures, https://www.solarsystemscope.com/textures/ (Creative Commons Attribution 4.0, credit required)
+- NASA image and 3D resources, https://nasa3d.arc.nasa.gov/ and https://visibleearth.nasa.gov/
+
+Textures must be served over http (a local server or GitHub Pages).
+They cannot load when `index.html` is opened directly from the disk.
+
+
 ## Known issues and ideas
 
 - The navbar contains a **"NASA Today"** link (`#nasa`), but there is no matching section yet, so the link does not scroll anywhere. It looks intended for a future live-data section, such as NASA's Astronomy Picture of the Day.
