@@ -31,6 +31,8 @@
             <a href="#home" class="active">Home</a>
             <a href="#explore">Explore</a>
             <a href="#planets">Planets</a>
+            <a href="#moons">Moons</a>
+            <a href="#lab">Space Lab</a>
             <a href="#missions">Missions</a>
             <a href="#nasa">NASA Today</a>
         </nav>
@@ -131,7 +133,7 @@
 
                 <div class="solar-system" id="solarSystem">
 
-                    <div class="solar-sun"></div>
+                    <div class="solar-sun" data-planet="Sun"></div>
 
                     <div class="planet-orbit mercury-orbit">
                         <div class="planet mercury" data-planet="Mercury"></div>
@@ -174,7 +176,29 @@
                         Eight planets orbit our Sun, each with
                         its own unique characteristics and mysteries.
                     </p>
-                    <p class="hint">Select a planet below to explore it.</p>
+                    <p class="hint">Hover over the Sun or a planet to see its name, click to explore it.</p>
+
+                    <div class="orbit-controls">
+                        <div class="orbit-control-row">
+                            <label for="speedSlider">TIME SPEED</label>
+                            <span id="speedValue"></span>
+                        </div>
+                        <input type="range" id="speedSlider" min="0" max="100" value="42">
+
+                        <div class="orbit-buttons">
+                            <button type="button" id="orbitPause" class="orbit-btn">⏸ Pause</button>
+                            <label class="orbit-switch">
+                                <input type="checkbox" id="orbitToggle" checked>
+                                <span>Orbit lines</span>
+                            </label>
+                        </div>
+
+                        <p class="orbit-clock" id="orbitClock"></p>
+                        <p class="orbit-note">
+                            Orbit speeds follow each planet's real orbital period.
+                            Distances are not to scale.
+                        </p>
+                    </div>
                 </div>
 
             </div>
@@ -189,6 +213,21 @@
                 <h2>THE <span>PLANETS</span></h2>
                 <p>Eight worlds. Eight extraordinary stories.</p>
             </div>
+
+            <div class="planet-toolbar">
+                <input type="search" id="planetSearch" placeholder="Search a planet, moon or keyword..." aria-label="Search planets and moons" autocomplete="off">
+
+                <div class="filter-chips" id="filterChips">
+                    <button type="button" class="chip active" data-filter="all">All</button>
+                    <button type="button" class="chip" data-filter="terrestrial">Terrestrial</button>
+                    <button type="button" class="chip" data-filter="gas giant">Gas Giant</button>
+                    <button type="button" class="chip" data-filter="ice giant">Ice Giant</button>
+                    <button type="button" class="chip" data-filter="moon">Moons</button>
+                    <button type="button" class="chip" data-filter="dwarf planet">Dwarf Planets</button>
+                </div>
+            </div>
+
+            <p class="no-results" id="noResults" hidden>No worlds match your search. Try another name or filter.</p>
 
             <div class="planet-grid" id="planetGrid">
 
@@ -277,6 +316,81 @@
 
         </section>
 
+        <!-- Moons and Dwarf Planets Section -->
+        <section class="section moons-section" id="moons">
+
+            <div class="section-heading">
+                <span class="eyebrow">WORLDS WITHIN WORLDS</span>
+                <h2>MOONS &amp; <span>DWARF PLANETS</span></h2>
+                <p>Icy oceans, volcanic fire and frozen worlds at the edge of the Solar System.</p>
+            </div>
+
+            <div class="planet-grid body-grid" id="bodyGrid">
+
+                <article class="planet-card" data-name="Moon">
+                    <div class="planet-image moon-image"></div>
+                    <span class="planet-number">01 / MOON OF EARTH</span>
+                    <h3>The Moon</h3>
+                    <p>Earth's only natural satellite, visited by twelve astronauts.</p>
+                    <button class="explore-planet" data-planet="Moon">
+                        Explore ↗
+                    </button>
+                </article>
+
+                <article class="planet-card" data-name="Europa">
+                    <div class="planet-image europa-image"></div>
+                    <span class="planet-number">02 / MOON OF JUPITER</span>
+                    <h3>Europa</h3>
+                    <p>An icy world hiding a deep salty ocean beneath its surface.</p>
+                    <button class="explore-planet" data-planet="Europa">
+                        Explore ↗
+                    </button>
+                </article>
+
+                <article class="planet-card" data-name="Titan">
+                    <div class="planet-image titan-image"></div>
+                    <span class="planet-number">03 / MOON OF SATURN</span>
+                    <h3>Titan</h3>
+                    <p>A moon with thick orange air and lakes of liquid methane.</p>
+                    <button class="explore-planet" data-planet="Titan">
+                        Explore ↗
+                    </button>
+                </article>
+
+                <article class="planet-card" data-name="Io">
+                    <div class="planet-image io-image"></div>
+                    <span class="planet-number">04 / MOON OF JUPITER</span>
+                    <h3>Io</h3>
+                    <p>A fiery world with more than 400 active volcanoes.</p>
+                    <button class="explore-planet" data-planet="Io">
+                        Explore ↗
+                    </button>
+                </article>
+
+                <article class="planet-card" data-name="Pluto">
+                    <div class="planet-image pluto-image"></div>
+                    <span class="planet-number">05 / DWARF PLANET</span>
+                    <h3>Pluto</h3>
+                    <p>A frozen world with a giant heart-shaped plain of nitrogen ice.</p>
+                    <button class="explore-planet" data-planet="Pluto">
+                        Explore ↗
+                    </button>
+                </article>
+
+                <article class="planet-card" data-name="Ceres">
+                    <div class="planet-image ceres-image"></div>
+                    <span class="planet-number">06 / DWARF PLANET</span>
+                    <h3>Ceres</h3>
+                    <p>The largest object in the asteroid belt, with bright salt spots.</p>
+                    <button class="explore-planet" data-planet="Ceres">
+                        Explore ↗
+                    </button>
+                </article>
+
+            </div>
+
+        </section>
+
         <!-- Planet Details Modal -->
         <div class="modal" id="planetModal">
             <div class="modal-content">
@@ -302,6 +416,61 @@
                 </div>
             </div>
         </div>
+
+        <!-- Space Lab: compare, weight calculator and quiz -->
+        <section class="section lab-section" id="lab">
+
+            <div class="section-heading">
+                <span class="eyebrow">PLAY WITH THE COSMOS</span>
+                <h2>SPACE <span>LAB</span></h2>
+                <p>Compare worlds, find out what you would weigh on them and test your knowledge.</p>
+            </div>
+
+            <div class="lab-tabs" role="tablist">
+                <button type="button" class="lab-tab active" role="tab" aria-selected="true" data-tab="compare">Compare Worlds</button>
+                <button type="button" class="lab-tab" role="tab" aria-selected="false" data-tab="weight">Your Weight</button>
+                <button type="button" class="lab-tab" role="tab" aria-selected="false" data-tab="quiz">Space Quiz</button>
+            </div>
+
+            <!-- Compare -->
+            <div class="lab-panel active" id="tab-compare">
+                <div class="compare-pickers">
+                    <select id="compareA" aria-label="First world"></select>
+                    <span class="compare-vs">VS</span>
+                    <select id="compareB" aria-label="Second world"></select>
+                </div>
+
+                <div id="compareStage"></div>
+            </div>
+
+            <!-- Weight -->
+            <div class="lab-panel" id="tab-weight">
+                <div class="weight-form">
+                    <label for="weightInput">YOUR WEIGHT ON EARTH</label>
+                    <div class="weight-inputs">
+                        <input type="number" id="weightInput" min="1" max="1000" step="0.1" placeholder="e.g. 55" inputmode="decimal">
+                        <select id="weightUnit" aria-label="Weight unit">
+                            <option value="kg">kg</option>
+                            <option value="lb">lb</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="weight-results" id="weightResults"></div>
+
+                <div class="weight-actions">
+                    <button type="button" class="orbit-btn" id="weightMore" hidden>Show all worlds</button>
+                </div>
+
+                <p class="lab-note">Your mass stays the same everywhere. Only the pull of gravity changes, so this is what a scale would show.</p>
+            </div>
+
+            <!-- Quiz -->
+            <div class="lab-panel" id="tab-quiz">
+                <div class="quiz-box" id="quizBox"></div>
+            </div>
+
+        </section>
 
         <!-- Missions Section -->
         <section class="section missions-section" id="missions">
@@ -397,48 +566,31 @@
 
     </main>
 
+    <!-- 3D Planet Explorer -->
+    <div id="planet3DModal" class="planet-3d-modal">
+        <button id="closePlanet3D" aria-label="Close">✕</button>
+
+        <div id="planet3DViewer"></div>
+
+        <div id="planet3DInfo">
+            <span class="planet-info-tag">PLANET EXPLORER</span>
+            <h2 id="planet3DName"></h2>
+            <div id="planet3DDescription"></div>
+        </div>
+    </div>
+
+    <!-- Ambient sound -->
+    <div class="sound-control" id="soundControl">
+        <button type="button" id="soundToggle" aria-pressed="false" aria-label="Turn ambient sound on" title="Ambient space sound (M)">🔇</button>
+        <input type="range" id="soundVolume" min="0" max="100" value="40" aria-label="Volume">
+    </div>
+
     <script src="script.js"></script>
-<!-- 3D Planet Explorer -->
-<div id="planet3DModal" class="planet-3d-modal">
-    <button id="closePlanet3D">✕</button>
-    <div id="planet3DInfo">
-
-    <span class="planet-info-tag">PLANET EXPLORER</span>
-
-    <h2 id="planet3DName"></h2>
-    <p id="planet3DDescription"></p>
-
-    <div class="planet-stats">
-        <div class="planet-stat">
-            <span>DIAMETER</span>
-            <h3 id="planetDiameter">--</h3>
-        </div>
-
-        <div class="planet-stat">
-            <span>DISTANCE FROM SUN</span>
-            <h3 id="planetDistance">--</h3>
-        </div>
-
-        <div class="planet-stat">
-            <span>AVERAGE TEMPERATURE</span>
-            <h3 id="planetTemperature">--</h3>
-        </div>
-
-        <div class="planet-stat">
-            <span>PLANET TYPE</span>
-            <h3 id="planetType">--</h3>
-        </div>
-
-        <div class="planet-stat">
-            <span>KNOWN MOONS</span>
-            <h3 id="planetMoons">--</h3>
-        </div>
-    </div>
-
-</div>
-    </div>
-</div>
 </body>
+<<<<<<< HEAD
 </html>
 <h1></h1>
 <h2></h2>>
+=======
+</html>
+>>>>>>> 0d6f0216001cabfb04af974003585187233df807
